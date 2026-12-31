@@ -42,7 +42,7 @@
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#141311] text-white border-r border-[#2b261d] shadow-2xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#141311] text-white border border-[#2b261d] lg:my-3 lg:ml-3 lg:rounded-3xl shadow-2xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
         <div class="pt-7 pb-5 px-5 flex flex-col items-center text-center border-b border-white/10">
             <div class="w-20 h-20 rounded-full p-1 bg-white ring-4 ring-[#b59862]/50 shadow-lg mb-3 overflow-hidden flex items-center justify-center">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full object-contain">
