@@ -107,27 +107,8 @@
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-full text-stone-300 hover:bg-white/10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <div class="hidden sm:flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#d4af7a] to-[#b59862] p-0.5 flex items-center justify-center shadow-sm">
-                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full rounded-full object-contain bg-white">
-                    </div>
-                    <div>
-                        <div class="text-xs font-extrabold text-white tracking-wider uppercase leading-none">EMS</div>
-                        <div class="text-[9px] text-[#d4af7a] tracking-widest uppercase mt-0.5">Attendance</div>
-                    </div>
-                </div>
+                <h1 class="text-sm sm:text-base font-bold text-white tracking-tight px-2">@yield('page_title', 'Dashboard')</h1>
             </div>
-
-            <!-- Center Quick Nav -->
-            @if(!auth()->user()->isSuperAdmin())
-            <nav class="hidden xl:flex items-center gap-5 text-xs font-medium">
-                <a href="{{ route('dashboard') }}" class="py-1 transition {{ request()->routeIs('dashboard') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Dashboard</a>
-                <a href="{{ route('labours.index') }}" class="py-1 transition {{ request()->routeIs('labours.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Employee</a>
-                <a href="{{ route('projects.index') }}" class="py-1 transition {{ request()->routeIs('projects.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Projects</a>
-                <a href="{{ route('project-attendance.index') }}" class="py-1 transition {{ request()->routeIs('project-attendance.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Attendance</a>
-                <a href="{{ route('project-reports.weekly') }}" class="py-1 transition {{ request()->routeIs('project-reports.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Weekly Reports</a>
-            </nav>
-            @endif
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2.5">
