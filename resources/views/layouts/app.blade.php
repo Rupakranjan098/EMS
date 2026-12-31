@@ -33,7 +33,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-[#0e0d0b] text-stone-200 antialiased">
+<body class="bg-[#090d16] text-slate-200 antialiased">
 <div class="min-h-screen flex">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
@@ -108,6 +108,9 @@
             </div>
 
             <div class="flex items-center gap-3">
+                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e293b] text-amber-300 border border-slate-700 hover:bg-slate-700 transition">
+                    🌙 Night
+                </button>
                 <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#211e18] text-[#b59862] border border-[#3a3326]">
                     {{ auth()->user()->role?->display_name ?? 'User' }}
                 </span>
@@ -187,6 +190,15 @@
             toast.style.opacity = '0';
             setTimeout(() => toast.remove(), 300);
         }, 3000);
+    }
+
+    function toggleNightTheme() {
+        document.body.classList.toggle('bg-[#090d16]');
+        document.body.classList.toggle('bg-[#0e0d0b]');
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.textContent = document.body.classList.contains('bg-[#090d16]') ? '🌙 Night' : '✨ Gold';
+        }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
