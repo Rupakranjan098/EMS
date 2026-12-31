@@ -28,58 +28,60 @@
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#0A1633] via-[#0D1E47] to-[#09132C] text-white shadow-xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
-        <div class="h-16 px-5 flex items-center gap-3 border-b border-white/10">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 shadow-sm">
-            <div class="min-w-0">
-                <div class="text-sm font-bold text-white truncate">Employee Management</div>
-                <div class="text-[11px] text-blue-200/70">Attendance System</div>
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-[#141311] text-white border-r border-[#2b261d] shadow-2xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+        <div class="pt-7 pb-5 px-5 flex flex-col items-center text-center border-b border-white/10">
+            <div class="w-20 h-20 rounded-full p-1 bg-white ring-4 ring-[#b59862]/50 shadow-lg mb-3 overflow-hidden flex items-center justify-center">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full object-contain">
+            </div>
+            <div class="text-base font-bold text-white truncate max-w-full">{{ auth()->user()->name }}</div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                {{ auth()->user()->role?->display_name ?? 'Online' }}
             </div>
         </div>
 
-        <nav class="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto text-sm">
+        <nav class="flex-1 px-4 py-5 space-y-2 overflow-y-auto text-sm">
             @if(auth()->user()->isSuperAdmin())
-            <a href="{{ route('super-admin.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('super-admin.*') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('super-admin.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('super-admin.*') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 Super Admin
             </a>
             @else
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('dashboard') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('dashboard') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 Dashboard
             </a>
 
-            <a href="{{ route('labours.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('labours.*') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('labours.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('labours.*') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 Employee
             </a>
 
-            <a href="{{ route('projects.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('projects.*') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('projects.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('projects.*') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                 Projects
             </a>
 
-            <a href="{{ route('project-attendance.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('project-attendance.*') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('project-attendance.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('project-attendance.*') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
                 Attendance
             </a>
 
-            <a href="{{ route('project-reports.weekly') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('project-reports.*') ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-600/30' : 'text-slate-300 hover:text-white hover:bg-white/10' }}">
+            <a href="{{ route('project-reports.weekly') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-full font-medium transition {{ request()->routeIs('project-reports.*') ? 'bg-[#b59862] text-white shadow-lg shadow-[#b59862]/25' : 'text-stone-300 hover:text-white hover:bg-white/5' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 Weekly Reports
             </a>
             @endif
         </nav>
 
-        <div class="p-3 border-t border-white/10">
+        <div class="p-4 border-t border-white/10">
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-red-300 hover:text-white hover:bg-red-500/20 transition">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <button type="submit" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-amber-400 bg-[#211e18] border border-[#3a3326] hover:bg-[#2c271f] transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                     Logout
                 </button>
             </form>
-            <div class="text-center text-[10px] text-slate-500 mt-2">v1.0.0 &bull; EMS</div>
         </div>
     </aside>
 
