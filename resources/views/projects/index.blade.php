@@ -24,59 +24,54 @@
         @endif
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
-                <tr>
-                    <th class="px-4 py-3">Project ID</th>
-                    <th class="px-4 py-3">Project Name</th>
-                    <th class="px-4 py-3">Location</th>
-                    <th class="px-4 py-3">Start Date</th>
-                    <th class="px-4 py-3">End Date</th>
-                    <th class="px-4 py-3 text-center">Labours</th>
-                    <th class="px-4 py-3 text-center">Status</th>
-                    <th class="px-4 py-3 text-right">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-                @forelse($projects as $project)
-                <tr class="hover:bg-slate-50">
-                    <td class="px-4 py-3 font-mono text-xs text-slate-500">{{ $project->project_code }}</td>
-                    <td class="px-4 py-3 font-semibold">
-                        <a href="{{ route('projects.show', $project) }}" class="text-blue-600 hover:underline">{{ $project->project_name }}</a>
-                    </td>
-                    <td class="px-4 py-3 text-slate-600">{{ $project->project_location ?? '-' }}</td>
-                    <td class="px-4 py-3 text-slate-600">{{ $project->start_date->format('d M Y') }}</td>
-                    <td class="px-4 py-3 text-slate-600">{{ $project->end_date->format('d M Y') }}</td>
-                    <td class="px-4 py-3 text-center font-semibold text-slate-700">{{ $project->labours_count }}</td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $project->status === 'active' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700' }}">
-                            {{ ucfirst($project->status) }}
-                        </span>
-                    </td>
-                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
-                        <a href="{{ route('projects.show', $project) }}" class="text-xs font-medium text-slate-600 hover:text-blue-600">Details</a>
-                        <a href="{{ route('project-attendance.index', ['project_id' => $project->id]) }}" class="text-xs font-medium text-emerald-600 hover:underline">Attendance</a>
-                        @if(auth()->user()->isAdmin())
-                        <button onclick='openEditProjectModal(@json($project))' class="text-xs font-medium text-blue-600 hover:underline">Edit</button>
-                        <form method="POST" action="{{ route('projects.toggle-status', $project) }}" class="inline">
-                            @csrf @method('PATCH')
-                            <button type="submit" class="text-xs font-medium text-orange-600 hover:underline">
-                                {{ $project->status === 'active' ? 'Complete' : 'Activate' }}
-                            </button>
-                        </form>
-                        <form method="POST" action="{{ route('projects.destroy', $project) }}" class="inline" onsubmit="return confirm('Delete project {{ $project->project_name }}?')">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-xs font-medium text-red-600 hover:underline">Delete</button>
-                        </form>
-                        @endif
-                    </td>
-                </tr>
-                @empty
-                <tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">No projects found.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+    <div class="p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        @forelse($projects as $project)
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div>
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <a href="{{ route('projects.show', $project) }}" class="text-base font-bold text-slate-900 hover:text-blue-600 transition">{{ $project->project_name }}</a>
+                        <div class="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            {{ $project->project_location ?? 'No location' }}
+                        </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 {{ $project->status === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20' }}">
+                        {{ ucfirst($project->status) }}
+                    </span>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs">
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <span class="text-slate-400 block">Period</span>
+                        <span class="font-semibold text-slate-700">{{ $project->start_date->format('d M') }} – {{ $project->end_date->format('d M Y') }}</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-2.5">
+                        <span class="text-slate-400 block">Employees</span>
+                        <span class="font-semibold text-slate-700">{{ $project->labours_count }} Assigned</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <a href="{{ route('project-attendance.index', ['project_id' => $project->id]) }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Attendance</a>
+                    <a href="{{ route('projects.show', $project) }}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Details</a>
+                </div>
+                @if(auth()->user()->isAdmin())
+                <div class="flex items-center gap-1.5">
+                    <button onclick='openEditProjectModal(@json($project))' class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 transition">Edit</button>
+                    <form method="POST" action="{{ route('projects.destroy', $project) }}" class="inline" onsubmit="return confirm('Delete project {{ $project->project_name }}?')">
+                        @csrf @method('DELETE')
+                        <button type="submit" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">Delete</button>
+                    </form>
+                </div>
+                @endif
+            </div>
+        </div>
+        @empty
+        <div class="col-span-full py-12 text-center text-slate-400 text-sm">No projects found.</div>
+        @endforelse
     </div>
 </div>
 

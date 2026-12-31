@@ -13,6 +13,8 @@
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out both; }
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -20,13 +22,13 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-100 text-slate-800 antialiased">
 <div class="min-h-screen flex">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-white/95 backdrop-blur-md border-r border-slate-200/80 shadow-sm flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
         <div class="h-16 px-5 flex items-center gap-3 border-b border-slate-200">
             <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border border-slate-200">
             <div class="min-w-0">
@@ -83,27 +85,32 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0 print-full">
         <!-- Top Bar -->
-        <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between no-print">
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
             <div class="flex items-center gap-3">
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <h1 class="text-lg font-semibold text-slate-900">@yield('page_title', 'Dashboard')</h1>
+                <h1 class="text-lg font-bold text-slate-900 tracking-tight">@yield('page_title', 'Dashboard')</h1>
             </div>
 
             <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-full {{ auth()->user()->isAdmin() ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-700' }}">
+                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full {{ auth()->user()->isAdmin() ? 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20' : 'bg-slate-100 text-slate-700' }}">
                     {{ auth()->user()->role?->display_name ?? 'User' }}
                 </span>
-                <div class="text-right">
-                    <div class="text-sm font-medium text-slate-800">{{ auth()->user()->name }}</div>
-                    <div class="text-xs text-slate-400">{{ auth()->user()->email }}</div>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                    </div>
+                    <div class="hidden sm:block text-left">
+                        <div class="text-sm font-semibold text-slate-800 leading-tight">{{ auth()->user()->name }}</div>
+                        <div class="text-[11px] text-slate-400">{{ auth()->user()->email }}</div>
+                    </div>
                 </div>
             </div>
         </header>
 
         <!-- Page Body -->
-        <main class="flex-1 p-4 sm:p-6 overflow-x-hidden">
+        <main class="flex-1 p-4 sm:p-6 overflow-x-hidden animate-fade-in">
             @if(session('success'))
                 <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center justify-between no-print">
                     <span>{{ session('success') }}</span>
