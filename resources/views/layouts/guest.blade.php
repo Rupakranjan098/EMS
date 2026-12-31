@@ -45,22 +45,22 @@
                 <!-- Clean Workplace Illustration -->
                 <div class="my-6 flex items-center justify-center animate-float">
                     <svg class="w-72 h-52" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="30" y="25" width="300" height="175" rx="20" fill="#EFF6FF"/>
-                        <rect x="115" y="40" width="130" height="105" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
-                        <circle cx="150" cy="70" r="14" fill="#2563EB" fill-opacity="0.15"/>
-                        <circle cx="150" cy="67" r="6" fill="#2563EB"/>
-                        <path d="M140 80c0-5 20-5 20 0" fill="#2563EB"/>
-                        <rect x="174" y="62" width="54" height="7" rx="3.5" fill="#CBD5E1"/>
-                        <rect x="174" y="75" width="38" height="6" rx="3" fill="#E2E8F0"/>
-                        <circle cx="145" cy="105" r="7" fill="#3B82F6"/>
-                        <path d="M142 105l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="160" y="102" width="66" height="6" rx="3" fill="#CBD5E1"/>
-                        <circle cx="145" cy="124" r="7" fill="#3B82F6"/>
-                        <path d="M142 124l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="160" y="121" width="52" height="6" rx="3" fill="#E2E8F0"/>
-                        <rect x="55" y="168" width="250" height="10" rx="5" fill="#CBD5E1"/>
-                        <rect x="145" y="138" width="70" height="32" rx="6" fill="#1E40AF"/>
-                        <rect x="150" y="142" width="60" height="22" rx="3" fill="#DBEAFE"/>
+                        <rect x="30" y="25" width="300" height="175" rx="20" fill="#191815" stroke="#2b261d" stroke-width="1.5"/>
+                        <rect x="115" y="40" width="130" height="105" rx="14" fill="#211e18" stroke="#b59862" stroke-opacity="0.45" stroke-width="2"/>
+                        <circle cx="150" cy="70" r="14" fill="#b59862" fill-opacity="0.2"/>
+                        <circle cx="150" cy="67" r="6" fill="#b59862"/>
+                        <path d="M140 80c0-5 20-5 20 0" fill="#b59862"/>
+                        <rect x="174" y="62" width="54" height="7" rx="3.5" fill="#44403c"/>
+                        <rect x="174" y="75" width="38" height="6" rx="3" fill="#292524"/>
+                        <circle cx="145" cy="105" r="7" fill="#b59862"/>
+                        <path d="M142 105l2 2 4-4" stroke="#141311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="160" y="102" width="66" height="6" rx="3" fill="#44403c"/>
+                        <circle cx="145" cy="124" r="7" fill="#b59862"/>
+                        <path d="M142 124l2 2 4-4" stroke="#141311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="160" y="121" width="52" height="6" rx="3" fill="#292524"/>
+                        <rect x="55" y="168" width="250" height="10" rx="5" fill="#2b261d"/>
+                        <rect x="145" y="138" width="70" height="32" rx="6" fill="#b59862"/>
+                        <rect x="150" y="142" width="60" height="22" rx="3" fill="#141311"/>
                     </svg>
                 </div>
 
