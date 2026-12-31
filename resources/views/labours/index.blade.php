@@ -50,8 +50,12 @@
                 <tr class="hover:bg-slate-50/80 transition-colors">
                     <td class="px-5 py-3.5 text-slate-400 font-medium">{{ $labours->firstItem() + $idx }}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap">
+                        @php
+                            $avatarColors = ['bg-blue-100 text-blue-700', 'bg-indigo-100 text-indigo-700', 'bg-emerald-100 text-emerald-700', 'bg-amber-100 text-amber-700', 'bg-purple-100 text-purple-700'];
+                            $ac = $avatarColors[$idx % count($avatarColors)];
+                        @endphp
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-full {{ $ac }} font-bold text-xs flex items-center justify-center shrink-0">
                                 {{ strtoupper(substr($labour->name, 0, 2)) }}
                             </div>
                             <div>
@@ -64,28 +68,28 @@
                     </td>
                     <td class="px-5 py-3.5 font-semibold text-slate-800 whitespace-nowrap">₹{{ number_format($labour->daily_wage, 0) }}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap">
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">{{ $labour->weekly_off_day }}</span>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">{{ $labour->weekly_off_day }}</span>
                     </td>
-                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ $labour->joining_date->format('d M Y') }}</td>
+                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            {{ $labour->joining_date->format('d M Y') }}
+                        </span>
+                    </td>
                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $labour->status === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20' }}">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $labour->status === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20' }}">
+                            <span class="w-1.5 h-1.5 rounded-full {{ $labour->status === 'active' ? 'bg-emerald-500' : 'bg-red-500' }}"></span>
                             {{ ucfirst($labour->status) }}
                         </span>
                     </td>
                     @if(auth()->user()->isAdmin())
                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
                         <div class="inline-flex items-center gap-1.5">
-                            <a href="{{ route('labours.show', $labour) }}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">View</a>
-                            <button onclick='openEditModal(@json($labour))' class="px-2.5 py-1 rounded-lg text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 transition">Edit</button>
-                            <form method="POST" action="{{ route('labours.toggle-status', $labour) }}" class="inline">
-                                @csrf @method('PATCH')
-                                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-medium transition {{ $labour->status === 'active' ? 'text-orange-700 bg-orange-50 hover:bg-orange-100' : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100' }}">
-                                    {{ $labour->status === 'active' ? 'Deactivate' : 'Activate' }}
-                                </button>
-                            </form>
+                            <a href="{{ route('labours.show', $labour) }}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 transition">View</a>
+                            <button onclick='openEditModal(@json($labour))' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">Edit</button>
                             <form method="POST" action="{{ route('labours.destroy', $labour) }}" class="inline" onsubmit="return confirm('Delete {{ $labour->name }} and all their attendance records?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">Delete</button>
+                                <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">Delete</button>
                             </form>
                         </div>
                     </td>
