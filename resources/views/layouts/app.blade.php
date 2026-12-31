@@ -15,17 +15,20 @@
         body { font-family: 'Inter', sans-serif; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeIn 0.3s ease-out both; }
-        /* Dark Charcoal & Warm Gold Theme */
-        main .bg-white { background-color: #191815 !important; border-color: #2b261d !important; color: #e7e5e4 !important; }
-        main .bg-slate-50, main .bg-slate-50\/80, main .bg-slate-50\/70, main .bg-slate-100 { background-color: #211f1b !important; }
-        main .text-slate-900, main .text-slate-800 { color: #fafaf9 !important; }
-        main .text-slate-700, main .text-slate-600 { color: #d6d3d1 !important; }
-        main .text-slate-500, main .text-slate-400 { color: #a8a29e !important; }
-        main .border-slate-200, main .border-slate-200\/80, main .border-slate-200\/90, main .border-slate-100, main .border-slate-300 { border-color: #2b261d !important; }
-        main .divide-slate-100 > :not([hidden]) ~ :not([hidden]), main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #2b261d !important; }
-        main input, main select, main textarea { background-color: #141311 !important; color: #fafaf9 !important; border-color: #3a3326 !important; }
-        main .bg-blue-600 { background-color: #b59862 !important; color: #ffffff !important; }
-        main .bg-blue-600:hover { background-color: #9e8352 !important; }
+        /* Dark Mode (toggled via body.dark-mode) */
+        body.dark-mode { background-color: #090d16 !important; color: #e2e8f0 !important; }
+        body.dark-mode header { background-color: rgba(20, 19, 17, 0.92) !important; border-color: #2b261d !important; }
+        body.dark-mode header h1, body.dark-mode header .text-slate-900 { color: #ffffff !important; }
+        body.dark-mode main .bg-white { background-color: #191815 !important; border-color: #2b261d !important; color: #e7e5e4 !important; }
+        body.dark-mode main .bg-slate-50, body.dark-mode main .bg-slate-50\/80, body.dark-mode main .bg-slate-50\/70, body.dark-mode main .bg-slate-100 { background-color: #211f1b !important; }
+        body.dark-mode main .text-slate-900, body.dark-mode main .text-slate-800 { color: #fafaf9 !important; }
+        body.dark-mode main .text-slate-700, body.dark-mode main .text-slate-600 { color: #d6d3d1 !important; }
+        body.dark-mode main .text-slate-500, body.dark-mode main .text-slate-400 { color: #a8a29e !important; }
+        body.dark-mode main .border-slate-200, body.dark-mode main .border-slate-200\/80, body.dark-mode main .border-slate-200\/90, body.dark-mode main .border-slate-100, body.dark-mode main .border-slate-300 { border-color: #2b261d !important; }
+        body.dark-mode main .divide-slate-100 > :not([hidden]) ~ :not([hidden]), body.dark-mode main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #2b261d !important; }
+        body.dark-mode main input, body.dark-mode main select, body.dark-mode main textarea { background-color: #141311 !important; color: #fafaf9 !important; border-color: #3a3326 !important; }
+        body.dark-mode main .bg-blue-600 { background-color: #b59862 !important; color: #ffffff !important; }
+        body.dark-mode main .bg-blue-600:hover { background-color: #9e8352 !important; }
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -33,7 +36,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-[#090d16] text-slate-200 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased">
 <div class="min-h-screen flex">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
@@ -193,15 +196,20 @@
     }
 
     function toggleNightTheme() {
-        document.body.classList.toggle('bg-[#090d16]');
-        document.body.classList.toggle('bg-[#0e0d0b]');
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('ems_theme', isDark ? 'dark' : 'light');
         const btn = document.getElementById('theme-toggle');
         if (btn) {
-            btn.textContent = document.body.classList.contains('bg-[#090d16]') ? '🌙 Night' : '✨ Gold';
+            btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
         }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('ems_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('theme-toggle');
+            if (btn) btn.textContent = '☀️ Light';
+        }
         const sk = document.getElementById('page-skeleton');
         const pc = document.getElementById('page-content');
         if (sk && pc) {
