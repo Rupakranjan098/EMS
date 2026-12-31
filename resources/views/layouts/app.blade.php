@@ -102,19 +102,19 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0 print-full">
         <!-- Top Bar -->
-        <header class="h-16 bg-[#141311]/90 backdrop-blur-md border-b border-[#2b261d] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
+        <header class="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-stone-300 hover:bg-white/10">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <h1 class="text-lg font-bold text-white tracking-tight">@yield('page_title', 'Dashboard')</h1>
+                <h1 class="text-lg font-bold text-slate-900 tracking-tight">@yield('page_title', 'Dashboard')</h1>
             </div>
 
             <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1e293b] text-amber-300 border border-slate-700 hover:bg-slate-700 transition">
-                    🌙 Night
+                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
+                    🌙 Dark
                 </button>
-                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#211e18] text-[#b59862] border border-[#3a3326]">
+                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                     {{ auth()->user()->role?->display_name ?? 'User' }}
                 </span>
                 <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 hover:opacity-80 transition">
@@ -122,8 +122,8 @@
                         {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
                     </div>
                     <div class="hidden sm:block text-left">
-                        <div class="text-sm font-semibold text-white leading-tight">{{ auth()->user()->name }}</div>
-                        <div class="text-[11px] text-stone-400">{{ auth()->user()->email }}</div>
+                        <div class="text-sm font-semibold text-slate-800 leading-tight">{{ auth()->user()->name }}</div>
+                        <div class="text-[11px] text-slate-400">{{ auth()->user()->email }}</div>
                     </div>
                 </a>
             </div>
