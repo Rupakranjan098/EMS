@@ -6,48 +6,48 @@
 @section('content')
 <!-- Top 4 Clean Stat Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
-        <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500">
-            <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm relative overflow-hidden">
+        <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-600">
+            <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </span>
             Active Employees
         </div>
-        <div class="text-3xl font-bold text-slate-900 mt-3">{{ $activeLabour }}</div>
-        <div class="text-xs text-slate-400 mt-1">{{ $totalLabour }} total registered</div>
+        <div class="text-3xl font-extrabold text-slate-900 mt-3">{{ $activeLabour }}</div>
+        <div class="text-xs text-emerald-600 font-medium mt-1">&uarr; {{ $totalLabour }} total registered</div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
-        <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500">
-            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm relative overflow-hidden">
+        <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-600">
+            <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             </span>
             Active Projects
         </div>
-        <div class="text-3xl font-bold text-slate-900 mt-3">{{ $activeProjectsCount }}</div>
-        <div class="text-xs text-slate-400 mt-1">{{ $projectsList->count() }} recent projects</div>
+        <div class="text-3xl font-extrabold text-slate-900 mt-3">{{ $activeProjectsCount }}</div>
+        <div class="text-xs text-emerald-600 font-medium mt-1">&uarr; {{ $projectsList->count() }} recent projects</div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
-        <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500">
-            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm relative overflow-hidden">
+        <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-600">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </span>
             Present Today
         </div>
-        <div class="text-3xl font-bold text-slate-900 mt-3">{{ $presentToday }}</div>
-        <div class="text-xs text-slate-400 mt-1">{{ $monthlyAttendancePercentage }}% monthly rate</div>
+        <div class="text-3xl font-extrabold text-slate-900 mt-3">{{ $presentToday }}</div>
+        <div class="text-xs text-slate-500 mt-1">{{ $monthlyAttendancePercentage }}% monthly rate</div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
-        <div class="flex items-center gap-2.5 text-xs font-medium text-slate-500">
-            <span class="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+    <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm relative overflow-hidden">
+        <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-600">
+            <span class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </span>
             Absent / Half Day
         </div>
-        <div class="text-3xl font-bold text-slate-900 mt-3">{{ $absentToday }} <span class="text-base font-medium text-orange-500">/ {{ $halfDayToday }}</span></div>
-        <div class="text-xs text-slate-400 mt-1">Absent / Half Day today</div>
+        <div class="text-3xl font-extrabold text-slate-900 mt-3">{{ $absentToday }} <span class="text-base font-semibold text-orange-500">/ {{ $halfDayToday }}</span></div>
+        <div class="text-xs text-slate-500 mt-1">Absent / Half Day today</div>
     </div>
 </div>
 
