@@ -114,7 +114,7 @@
                 <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#211e18] text-[#b59862] border border-[#3a3326]">
                     {{ auth()->user()->role?->display_name ?? 'User' }}
                 </span>
-                <div class="flex items-center gap-2.5">
+                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 hover:opacity-80 transition">
                     <div class="w-9 h-9 rounded-full bg-[#b59862] text-white font-bold text-xs flex items-center justify-center shadow-sm">
                         {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
                     </div>
@@ -122,7 +122,7 @@
                         <div class="text-sm font-semibold text-white leading-tight">{{ auth()->user()->name }}</div>
                         <div class="text-[11px] text-stone-400">{{ auth()->user()->email }}</div>
                     </div>
-                </div>
+                </a>
             </div>
         </header>
 
