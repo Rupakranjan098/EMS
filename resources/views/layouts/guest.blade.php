@@ -25,19 +25,19 @@
         .animate-fade-up { animation: fadeUp 0.6s ease-out both; }
     </style>
 </head>
-<body class="min-h-screen bg-[#0e0d0b] text-stone-200 flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-5xl bg-[#191815] rounded-3xl shadow-2xl shadow-black/60 overflow-hidden border border-[#2b261d] animate-fade-up">
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-blue-100 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl shadow-blue-900/10 overflow-hidden border border-slate-200/80 animate-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-2">
             <!-- Left Panel -->
-            <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-[#141311] via-[#191815] to-[#211e18] p-10 border-r border-[#2b261d] relative overflow-hidden">
-                <div class="absolute -top-12 -right-12 w-40 h-40 bg-[#b59862]/15 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-[#b59862]/10 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+            <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 p-10 border-r border-slate-100 relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-200/40 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-indigo-200/40 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
                 <div>
-                    <h1 class="text-3xl font-extrabold text-white leading-tight">
+                    <h1 class="text-3xl font-extrabold text-slate-900 leading-tight">
                         Employee<br>
-                        <span class="text-[#b59862]">Management</span> System
+                        <span class="text-blue-600">Management</span> System
                     </h1>
-                    <p class="text-sm text-stone-400 mt-3 max-w-xs leading-relaxed">
+                    <p class="text-sm text-slate-600 mt-3 max-w-xs leading-relaxed">
                         Manage your team, track attendance, and build a productive workplace.
                     </p>
                 </div>
@@ -45,22 +45,22 @@
                 <!-- Clean Workplace Illustration -->
                 <div class="my-6 flex items-center justify-center animate-float">
                     <svg class="w-72 h-52" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="30" y="25" width="300" height="175" rx="20" fill="#191815" stroke="#2b261d" stroke-width="1.5"/>
-                        <rect x="115" y="40" width="130" height="105" rx="14" fill="#211e18" stroke="#b59862" stroke-opacity="0.45" stroke-width="2"/>
-                        <circle cx="150" cy="70" r="14" fill="#b59862" fill-opacity="0.2"/>
-                        <circle cx="150" cy="67" r="6" fill="#b59862"/>
-                        <path d="M140 80c0-5 20-5 20 0" fill="#b59862"/>
-                        <rect x="174" y="62" width="54" height="7" rx="3.5" fill="#44403c"/>
-                        <rect x="174" y="75" width="38" height="6" rx="3" fill="#292524"/>
-                        <circle cx="145" cy="105" r="7" fill="#b59862"/>
-                        <path d="M142 105l2 2 4-4" stroke="#141311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="160" y="102" width="66" height="6" rx="3" fill="#44403c"/>
-                        <circle cx="145" cy="124" r="7" fill="#b59862"/>
-                        <path d="M142 124l2 2 4-4" stroke="#141311" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="160" y="121" width="52" height="6" rx="3" fill="#292524"/>
-                        <rect x="55" y="168" width="250" height="10" rx="5" fill="#2b261d"/>
-                        <rect x="145" y="138" width="70" height="32" rx="6" fill="#b59862"/>
-                        <rect x="150" y="142" width="60" height="22" rx="3" fill="#141311"/>
+                        <rect x="30" y="25" width="300" height="175" rx="20" fill="#EFF6FF"/>
+                        <rect x="115" y="40" width="130" height="105" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+                        <circle cx="150" cy="70" r="14" fill="#2563EB" fill-opacity="0.15"/>
+                        <circle cx="150" cy="67" r="6" fill="#2563EB"/>
+                        <path d="M140 80c0-5 20-5 20 0" fill="#2563EB"/>
+                        <rect x="174" y="62" width="54" height="7" rx="3.5" fill="#CBD5E1"/>
+                        <rect x="174" y="75" width="38" height="6" rx="3" fill="#E2E8F0"/>
+                        <circle cx="145" cy="105" r="7" fill="#3B82F6"/>
+                        <path d="M142 105l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="160" y="102" width="66" height="6" rx="3" fill="#CBD5E1"/>
+                        <circle cx="145" cy="124" r="7" fill="#3B82F6"/>
+                        <path d="M142 124l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="160" y="121" width="52" height="6" rx="3" fill="#E2E8F0"/>
+                        <rect x="55" y="168" width="250" height="10" rx="5" fill="#CBD5E1"/>
+                        <rect x="145" y="138" width="70" height="32" rx="6" fill="#1E40AF"/>
+                        <rect x="150" y="142" width="60" height="22" rx="3" fill="#DBEAFE"/>
                     </svg>
                 </div>
 
@@ -105,7 +105,7 @@
             </div>
         </div>
 
-        <div class="bg-[#141311] border-t border-[#2b261d] py-3 text-center text-xs text-stone-500">
+        <div class="bg-slate-50/70 border-t border-slate-100 py-3 text-center text-xs text-slate-400">
             &copy; {{ date('Y') }} Employee Management System. All rights reserved.
         </div>
     </div>
