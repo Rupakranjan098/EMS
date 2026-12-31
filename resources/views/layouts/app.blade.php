@@ -15,6 +15,17 @@
         body { font-family: 'Inter', sans-serif; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeIn 0.3s ease-out both; }
+        /* Dark Charcoal & Warm Gold Theme */
+        main .bg-white { background-color: #191815 !important; border-color: #2b261d !important; color: #e7e5e4 !important; }
+        main .bg-slate-50, main .bg-slate-50\/80, main .bg-slate-50\/70, main .bg-slate-100 { background-color: #211f1b !important; }
+        main .text-slate-900, main .text-slate-800 { color: #fafaf9 !important; }
+        main .text-slate-700, main .text-slate-600 { color: #d6d3d1 !important; }
+        main .text-slate-500, main .text-slate-400 { color: #a8a29e !important; }
+        main .border-slate-200, main .border-slate-200\/80, main .border-slate-200\/90, main .border-slate-100, main .border-slate-300 { border-color: #2b261d !important; }
+        main .divide-slate-100 > :not([hidden]) ~ :not([hidden]), main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #2b261d !important; }
+        main input, main select, main textarea { background-color: #141311 !important; color: #fafaf9 !important; border-color: #3a3326 !important; }
+        main .bg-blue-600 { background-color: #b59862 !important; color: #ffffff !important; }
+        main .bg-blue-600:hover { background-color: #9e8352 !important; }
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -22,7 +33,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-100 text-slate-800 antialiased">
+<body class="bg-[#0e0d0b] text-stone-200 antialiased">
 <div class="min-h-screen flex">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden no-print"></div>
@@ -88,32 +99,43 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0 print-full">
         <!-- Top Bar -->
-        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
+        <header class="h-16 bg-[#141311]/90 backdrop-blur-md border-b border-[#2b261d] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-stone-300 hover:bg-white/10">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <h1 class="text-lg font-bold text-slate-900 tracking-tight">@yield('page_title', 'Dashboard')</h1>
+                <h1 class="text-lg font-bold text-white tracking-tight">@yield('page_title', 'Dashboard')</h1>
             </div>
 
             <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full {{ auth()->user()->isAdmin() ? 'bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20' : 'bg-slate-100 text-slate-700' }}">
+                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#211e18] text-[#b59862] border border-[#3a3326]">
                     {{ auth()->user()->role?->display_name ?? 'User' }}
                 </span>
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-sm">
+                    <div class="w-9 h-9 rounded-full bg-[#b59862] text-white font-bold text-xs flex items-center justify-center shadow-sm">
                         {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
                     </div>
                     <div class="hidden sm:block text-left">
-                        <div class="text-sm font-semibold text-slate-800 leading-tight">{{ auth()->user()->name }}</div>
-                        <div class="text-[11px] text-slate-400">{{ auth()->user()->email }}</div>
+                        <div class="text-sm font-semibold text-white leading-tight">{{ auth()->user()->name }}</div>
+                        <div class="text-[11px] text-stone-400">{{ auth()->user()->email }}</div>
                     </div>
                 </div>
             </div>
         </header>
 
+        <!-- Skeleton Loader -->
+        <div id="page-skeleton" class="p-4 sm:p-6 space-y-5 animate-pulse no-print">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="h-28 rounded-2xl bg-[#191815] border border-[#2b261d]"></div>
+                <div class="h-28 rounded-2xl bg-[#191815] border border-[#2b261d]"></div>
+                <div class="h-28 rounded-2xl bg-[#191815] border border-[#2b261d]"></div>
+                <div class="h-28 rounded-2xl bg-[#191815] border border-[#2b261d]"></div>
+            </div>
+            <div class="h-72 rounded-2xl bg-[#191815] border border-[#2b261d]"></div>
+        </div>
+
         <!-- Page Body -->
-        <main class="flex-1 p-4 sm:p-6 overflow-x-hidden animate-fade-in">
+        <main id="page-content" class="hidden flex-1 p-4 sm:p-6 overflow-x-hidden animate-fade-in">
             @if(session('success'))
                 <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center justify-between no-print">
                     <span>{{ session('success') }}</span>
@@ -168,6 +190,14 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        const sk = document.getElementById('page-skeleton');
+        const pc = document.getElementById('page-content');
+        if (sk && pc) {
+            setTimeout(() => {
+                sk.classList.add('hidden');
+                pc.classList.remove('hidden');
+            }, 180);
+        }
         if (window.flatpickr) {
             flatpickr('input[type="date"]', {
                 dateFormat: 'Y-m-d',
