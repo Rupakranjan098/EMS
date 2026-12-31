@@ -44,21 +44,44 @@
 </div>
 
 @if($project && $selectedWeek)
-<!-- Header Card -->
-<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-6">
+<!-- Header Banner -->
+<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-5">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-            <h2 class="text-lg font-bold text-slate-900">{{ $project->project_name }} ({{ $project->project_code }})</h2>
-            <p class="text-sm text-slate-500">{{ $project->project_location ?? 'N/A' }} &bull; <strong>Week {{ $selectedWeek['week_number'] }}</strong>: {{ \Carbon\Carbon::parse($selectedWeek['start_date'])->format('d M Y') }} – {{ \Carbon\Carbon::parse($selectedWeek['end_date'])->format('d M Y') }}</p>
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Week {{ $selectedWeek['week_number'] }}</span>
+                <h2 class="text-lg font-bold text-slate-900">{{ $project->project_name }}</h2>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">{{ $project->project_location ?? 'Site' }} &bull; {{ \Carbon\Carbon::parse($selectedWeek['start_date'])->format('d M Y') }} – {{ \Carbon\Carbon::parse($selectedWeek['end_date'])->format('d M Y') }}</p>
         </div>
         <div class="flex gap-2 no-print">
             @if($selectedWeek['week_number'] > 1)
-                <a href="{{ route('project-reports.weekly', array_merge(request()->query(), ['week' => $selectedWeek['week_number'] - 1])) }}" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50">&larr; Previous Week</a>
+                <a href="{{ route('project-reports.weekly', array_merge(request()->query(), ['week' => $selectedWeek['week_number'] - 1])) }}" class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">&larr; Previous Week</a>
             @endif
             @if($selectedWeek['week_number'] < count($weeks))
-                <a href="{{ route('project-reports.weekly', array_merge(request()->query(), ['week' => $selectedWeek['week_number'] + 1])) }}" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50">Next Week &rarr;</a>
+                <a href="{{ route('project-reports.weekly', array_merge(request()->query(), ['week' => $selectedWeek['week_number'] + 1])) }}" class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">Next Week &rarr;</a>
             @endif
         </div>
+    </div>
+</div>
+
+<!-- Top Summary Cards -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-emerald-600">Total Present</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ $summary['P'] }}</div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-red-600">Total Absent</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ $summary['A'] }}</div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-orange-600">Total Half Day</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ $summary['H'] }}</div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-blue-600">Total Weekly Payment</div>
+        <div class="text-2xl font-extrabold text-blue-700 mt-1">₹{{ number_format($totalWeeklyPayment, 0) }}</div>
     </div>
 </div>
 
