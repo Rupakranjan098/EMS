@@ -15,20 +15,6 @@
         body { font-family: 'Inter', sans-serif; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeIn 0.3s ease-out both; }
-        /* Dark Mode (toggled via body.dark-mode) */
-        body.dark-mode { background-color: #090d16 !important; color: #e2e8f0 !important; }
-        body.dark-mode header { background-color: rgba(20, 19, 17, 0.92) !important; border-color: #2b261d !important; }
-        body.dark-mode header h1, body.dark-mode header .text-slate-900 { color: #ffffff !important; }
-        body.dark-mode main .bg-white { background-color: #191815 !important; border-color: #2b261d !important; color: #e7e5e4 !important; }
-        body.dark-mode main .bg-slate-50, body.dark-mode main .bg-slate-50\/80, body.dark-mode main .bg-slate-50\/70, body.dark-mode main .bg-slate-100 { background-color: #211f1b !important; }
-        body.dark-mode main .text-slate-900, body.dark-mode main .text-slate-800 { color: #fafaf9 !important; }
-        body.dark-mode main .text-slate-700, body.dark-mode main .text-slate-600 { color: #d6d3d1 !important; }
-        body.dark-mode main .text-slate-500, body.dark-mode main .text-slate-400 { color: #a8a29e !important; }
-        body.dark-mode main .border-slate-200, body.dark-mode main .border-slate-200\/80, body.dark-mode main .border-slate-200\/90, body.dark-mode main .border-slate-100, body.dark-mode main .border-slate-300 { border-color: #2b261d !important; }
-        body.dark-mode main .divide-slate-100 > :not([hidden]) ~ :not([hidden]), body.dark-mode main .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #2b261d !important; }
-        body.dark-mode main input, body.dark-mode main select, body.dark-mode main textarea { background-color: #141311 !important; color: #fafaf9 !important; border-color: #3a3326 !important; }
-        body.dark-mode main .bg-blue-600 { background-color: #b59862 !important; color: #ffffff !important; }
-        body.dark-mode main .bg-blue-600:hover { background-color: #9e8352 !important; }
         @media print {
             .no-print { display: none !important; }
             .print-full { width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -112,10 +98,6 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-2.5">
-                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" title="Toggle Dark/Light Mode"
-                        class="w-9 h-9 rounded-full bg-[#211e18] border border-[#3a3326] text-amber-300 hover:bg-[#2c271f] flex items-center justify-center text-sm transition">
-                    🌙
-                </button>
                 <a href="{{ route('profile.index') }}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#211e18] border border-[#3a3326] text-xs font-medium text-stone-200 hover:border-[#b59862] transition">
                     <span class="w-5 h-5 rounded-full bg-[#b59862] text-white font-bold text-[10px] flex items-center justify-center">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
                     <span class="hidden sm:inline">{{ auth()->user()->name }}</span>
@@ -194,21 +176,7 @@
         }, 3000);
     }
 
-    function toggleNightTheme() {
-        const isDark = document.body.classList.toggle('dark-mode');
-        localStorage.setItem('ems_theme', isDark ? 'dark' : 'light');
-        const btn = document.getElementById('theme-toggle');
-        if (btn) {
-            btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-        }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
-        if (localStorage.getItem('ems_theme') === 'dark') {
-            document.body.classList.add('dark-mode');
-            const btn = document.getElementById('theme-toggle');
-            if (btn) btn.textContent = '☀️ Light';
-        }
         const sk = document.getElementById('page-skeleton');
         const pc = document.getElementById('page-content');
         if (sk && pc) {
