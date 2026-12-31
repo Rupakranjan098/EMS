@@ -101,31 +101,49 @@
 
     <!-- Main Content -->
     <div class="flex-1 flex flex-col min-w-0 print-full">
-        <!-- Top Bar -->
-        <header class="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 no-print">
+        <!-- Top Floating Pill Header -->
+        <header class="mx-4 mt-3 rounded-full bg-[#141311]/95 backdrop-blur-md border border-[#3a3326] shadow-xl px-4 sm:px-6 py-2.5 flex items-center justify-between sticky top-3 z-20 no-print">
             <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-full text-stone-300 hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <h1 class="text-lg font-bold text-slate-900 tracking-tight">@yield('page_title', 'Dashboard')</h1>
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#d4af7a] to-[#b59862] p-0.5 flex items-center justify-center shadow-sm">
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full rounded-full object-contain bg-white">
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-white tracking-wider uppercase leading-none">EMS</div>
+                        <div class="text-[9px] text-[#d4af7a] tracking-widest uppercase mt-0.5">Attendance</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="flex items-center gap-3">
-                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
-                    🌙 Dark
+            <!-- Center Quick Nav -->
+            @if(!auth()->user()->isSuperAdmin())
+            <nav class="hidden xl:flex items-center gap-5 text-xs font-medium">
+                <a href="{{ route('dashboard') }}" class="py-1 transition {{ request()->routeIs('dashboard') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Dashboard</a>
+                <a href="{{ route('labours.index') }}" class="py-1 transition {{ request()->routeIs('labours.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Employee</a>
+                <a href="{{ route('projects.index') }}" class="py-1 transition {{ request()->routeIs('projects.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Projects</a>
+                <a href="{{ route('project-attendance.index') }}" class="py-1 transition {{ request()->routeIs('project-attendance.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Attendance</a>
+                <a href="{{ route('project-reports.weekly') }}" class="py-1 transition {{ request()->routeIs('project-reports.*') ? 'text-[#e2b879] border-b-2 border-[#e2b879] font-semibold' : 'text-stone-300 hover:text-white' }}">Weekly Reports</a>
+            </nav>
+            @endif
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleNightTheme()" id="theme-toggle" title="Toggle Dark/Light Mode"
+                        class="w-9 h-9 rounded-full bg-[#211e18] border border-[#3a3326] text-amber-300 hover:bg-[#2c271f] flex items-center justify-center text-sm transition">
+                    🌙
                 </button>
-                <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                    {{ auth()->user()->role?->display_name ?? 'User' }}
-                </span>
-                <a href="{{ route('profile.index') }}" class="flex items-center gap-2.5 hover:opacity-80 transition">
-                    <div class="w-9 h-9 rounded-full bg-[#b59862] text-white font-bold text-xs flex items-center justify-center shadow-sm">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                    </div>
-                    <div class="hidden sm:block text-left">
-                        <div class="text-sm font-semibold text-slate-800 leading-tight">{{ auth()->user()->name }}</div>
-                        <div class="text-[11px] text-slate-400">{{ auth()->user()->email }}</div>
-                    </div>
+                <a href="{{ route('profile.index') }}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#211e18] border border-[#3a3326] text-xs font-medium text-stone-200 hover:border-[#b59862] transition">
+                    <span class="w-5 h-5 rounded-full bg-[#b59862] text-white font-bold text-[10px] flex items-center justify-center">{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
+                    <span class="hidden sm:inline">{{ auth()->user()->name }}</span>
                 </a>
+                @if(!auth()->user()->isSuperAdmin())
+                <a href="{{ route('project-attendance.index') }}" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#d4a359] to-[#e2b879] hover:opacity-90 text-[#141311] text-xs font-extrabold tracking-wide uppercase shadow-md transition">
+                    Mark Attendance &rarr;
+                </a>
+                @endif
             </div>
         </header>
 
