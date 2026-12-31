@@ -1,0 +1,220 @@
+@extends('layouts.app')
+
+@section('title', 'Employee Management')
+@section('page_title', 'Employee Management')
+
+@section('content')
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+    <!-- Header & Filters -->
+    <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <form method="GET" action="{{ route('labours.index') }}" class="flex flex-wrap items-center gap-3">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search employee name..."
+                   class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-64 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+            <select name="status" class="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                <option value="">All Status</option>
+                <option value="active" @selected(request('status') === 'active')>Active</option>
+                <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
+            </select>
+            <button type="submit" class="rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 text-sm font-medium transition">Filter</button>
+            @if(request()->hasAny(['search', 'status']))
+                <a href="{{ route('labours.index') }}" class="text-sm text-slate-500 hover:text-slate-700">Reset</a>
+            @endif
+        </form>
+
+        @if(auth()->user()->isAdmin())
+        <button onclick="openAddModal()" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-sm font-semibold transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            Add Employee
+        </button>
+        @endif
+    </div>
+
+    <!-- Table -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50/80 text-slate-500 text-[11px] font-semibold uppercase tracking-wider border-b border-slate-200 whitespace-nowrap">
+                <tr>
+                    <th class="px-5 py-3.5 w-16">#</th>
+                    <th class="px-5 py-3.5">Employee Name</th>
+                    <th class="px-5 py-3.5">Daily Wage</th>
+                    <th class="px-5 py-3.5">Weekly Off</th>
+                    <th class="px-5 py-3.5">Joining Date</th>
+                    <th class="px-5 py-3.5 text-center">Status</th>
+                    @if(auth()->user()->isAdmin())
+                    <th class="px-5 py-3.5 text-right">Actions</th>
+                    @endif
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse($labours as $idx => $labour)
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="px-5 py-3.5 text-slate-400 font-medium">{{ $labours->firstItem() + $idx }}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0">
+                                {{ strtoupper(substr($labour->name, 0, 2)) }}
+                            </div>
+                            <div>
+                                <a href="{{ route('labours.show', $labour) }}" class="font-semibold text-slate-900 hover:text-blue-600 transition">{{ $labour->name }}</a>
+                                @if($labour->work_type)
+                                    <div class="text-xs text-slate-400">{{ $labour->work_type }}</div>
+                                @endif
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5 font-semibold text-slate-800 whitespace-nowrap">₹{{ number_format($labour->daily_wage, 0) }}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700">{{ $labour->weekly_off_day }}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ $labour->joining_date->format('d M Y') }}</td>
+                    <td class="px-5 py-3.5 text-center whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ $labour->status === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20' }}">
+                            {{ ucfirst($labour->status) }}
+                        </span>
+                    </td>
+                    @if(auth()->user()->isAdmin())
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <a href="{{ route('labours.show', $labour) }}" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">View</a>
+                            <button onclick='openEditModal(@json($labour))' class="px-2.5 py-1 rounded-lg text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 transition">Edit</button>
+                            <form method="POST" action="{{ route('labours.toggle-status', $labour) }}" class="inline">
+                                @csrf @method('PATCH')
+                                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-medium transition {{ $labour->status === 'active' ? 'text-orange-700 bg-orange-50 hover:bg-orange-100' : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100' }}">
+                                    {{ $labour->status === 'active' ? 'Deactivate' : 'Activate' }}
+                                </button>
+                            </form>
+                            <form method="POST" action="{{ route('labours.destroy', $labour) }}" class="inline" onsubmit="return confirm('Delete {{ $labour->name }} and all their attendance records?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                    @endif
+                </tr>
+                @empty
+                <tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">No labour records found.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @if($labours->hasPages())
+    <div class="px-5 py-4 border-t border-slate-200">
+        {{ $labours->links() }}
+    </div>
+    @endif
+</div>
+
+@if(auth()->user()->isAdmin())
+<!-- Add/Edit Labour Modal -->
+<div id="labourModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+            <h3 id="modalTitle" class="text-lg font-semibold text-slate-900">Add New Employee</h3>
+            <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+        </div>
+        <form id="labourForm" method="POST" action="{{ route('labours.store') }}" class="p-6 space-y-4">
+            @csrf
+            <input type="hidden" name="_method" id="formMethod" value="POST">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Employee Name *</label>
+                    <input type="text" name="name" id="f_name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                    <input type="text" name="phone" id="f_phone" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Work Type</label>
+                    <input type="text" name="work_type" id="f_work_type" placeholder="e.g. Mason, Helper, Electrician" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Joining Date *</label>
+                    <input type="date" name="joining_date" id="f_joining_date" value="{{ date('Y-m-d') }}" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Daily Wage (₹) *</label>
+                    <input type="number" step="0.01" name="daily_wage" id="f_daily_wage" value="{{ $defaultWage }}" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Weekly Off Day *</label>
+                    <select name="weekly_off_day" id="f_weekly_off_day" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                        @foreach(['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $day)
+                            <option value="{{ $day }}" @selected($day === $defaultWeeklyOff)>{{ $day }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Status *</label>
+                    <select name="status" id="f_status" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Address</label>
+                <textarea name="address" id="f_address" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none"></textarea>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Additional Details</label>
+                <textarea name="details" id="f_details" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none"></textarea>
+            </div>
+
+            <div class="pt-3 flex justify-end gap-3 border-t border-slate-100">
+                <button type="button" onclick="closeModal()" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancel</button>
+                <button type="submit" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 text-sm font-semibold">Save Employee</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
+@endsection
+
+@push('scripts')
+<script>
+    const modal = document.getElementById('labourModal');
+    function openAddModal() {
+        document.getElementById('modalTitle').textContent = 'Add New Labour';
+        document.getElementById('labourForm').action = "{{ route('labours.store') }}";
+        document.getElementById('formMethod').value = 'POST';
+        document.getElementById('f_name').value = '';
+        document.getElementById('f_phone').value = '';
+        document.getElementById('f_work_type').value = '';
+        document.getElementById('f_joining_date').value = "{{ date('Y-m-d') }}";
+        document.getElementById('f_daily_wage').value = "{{ $defaultWage }}";
+        document.getElementById('f_weekly_off_day').value = "{{ $defaultWeeklyOff }}";
+        document.getElementById('f_status').value = 'active';
+        document.getElementById('f_address').value = '';
+        document.getElementById('f_details').value = '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function openEditModal(labour) {
+        document.getElementById('modalTitle').textContent = 'Edit Labour: ' + labour.name;
+        document.getElementById('labourForm').action = `/labours/${labour.id}`;
+        document.getElementById('formMethod').value = 'PUT';
+        document.getElementById('f_name').value = labour.name;
+        document.getElementById('f_phone').value = labour.phone || '';
+        document.getElementById('f_work_type').value = labour.work_type || '';
+        document.getElementById('f_joining_date').value = labour.joining_date ? labour.joining_date.substring(0, 10) : '';
+        document.getElementById('f_daily_wage').value = labour.daily_wage;
+        document.getElementById('f_weekly_off_day').value = labour.weekly_off_day;
+        document.getElementById('f_status').value = labour.status;
+        document.getElementById('f_address').value = labour.address || '';
+        document.getElementById('f_details').value = labour.details || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+</script>
+@endpush
