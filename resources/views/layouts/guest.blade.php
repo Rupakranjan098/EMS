@@ -25,19 +25,19 @@
         .animate-fade-up { animation: fadeUp 0.6s ease-out both; }
     </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-blue-100 flex items-center justify-center p-4 sm:p-6">
-    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl shadow-blue-900/10 overflow-hidden border border-slate-200/80 animate-fade-up">
+<body class="min-h-screen bg-[#0e0d0b] text-stone-200 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-5xl bg-[#191815] rounded-3xl shadow-2xl shadow-black/60 overflow-hidden border border-[#2b261d] animate-fade-up">
         <div class="grid grid-cols-1 lg:grid-cols-2">
             <!-- Left Panel -->
-            <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 p-10 border-r border-slate-100 relative overflow-hidden">
-                <div class="absolute -top-12 -right-12 w-40 h-40 bg-blue-200/40 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
-                <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-indigo-200/40 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+            <div class="hidden lg:flex flex-col justify-between bg-gradient-to-br from-[#141311] via-[#191815] to-[#211e18] p-10 border-r border-[#2b261d] relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-[#b59862]/15 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-44 h-44 bg-[#b59862]/10 rounded-full blur-2xl animate-pulse pointer-events-none"></div>
                 <div>
-                    <h1 class="text-3xl font-extrabold text-slate-900 leading-tight">
+                    <h1 class="text-3xl font-extrabold text-white leading-tight">
                         Employee<br>
-                        <span class="text-blue-600">Management</span> System
+                        <span class="text-[#b59862]">Management</span> System
                     </h1>
-                    <p class="text-sm text-slate-600 mt-3 max-w-xs leading-relaxed">
+                    <p class="text-sm text-stone-400 mt-3 max-w-xs leading-relaxed">
                         Manage your team, track attendance, and build a productive workplace.
                     </p>
                 </div>
@@ -105,7 +105,7 @@
             </div>
         </div>
 
-        <div class="bg-slate-50/70 border-t border-slate-100 py-3 text-center text-xs text-slate-400">
+        <div class="bg-[#141311] border-t border-[#2b261d] py-3 text-center text-xs text-stone-500">
             &copy; {{ date('Y') }} Employee Management System. All rights reserved.
         </div>
     </div>
