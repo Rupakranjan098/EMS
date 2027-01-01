@@ -16,7 +16,7 @@ class LabourController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Labour::query();
+        $query = Labour::with('projects');
 
         if ($search = $request->input('search')) {
             $query->where(function ($q) use ($search) {

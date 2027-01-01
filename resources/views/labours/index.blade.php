@@ -48,6 +48,7 @@
                 <tr>
                     <th class="px-5 py-3.5 w-16">#</th>
                     <th class="px-5 py-3.5">Employee Name</th>
+                    <th class="px-5 py-3.5">Project</th>
                     <th class="px-5 py-3.5">Daily Wage</th>
                     <th class="px-5 py-3.5">Weekly Off</th>
                     <th class="px-5 py-3.5">Joining Date</th>
@@ -77,6 +78,17 @@
                                 @endif
                             </div>
                         </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        @if($labour->projects->count() > 0)
+                            <div class="flex flex-wrap gap-1">
+                                @foreach($labour->projects as $proj)
+                                    <a href="{{ route('projects.show', $proj) }}" class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-100">{{ $proj->project_name }}</a>
+                                @endforeach
+                            </div>
+                        @else
+                            <span class="text-xs text-slate-400">Not assigned</span>
+                        @endif
                     </td>
                     <td class="px-5 py-3.5 font-semibold text-slate-800 whitespace-nowrap">₹{{ number_format($labour->daily_wage, 0) }}</td>
                     <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ $labour->weekly_off_day }}</td>
