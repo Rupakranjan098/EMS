@@ -46,7 +46,7 @@
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">Current Plan</span>
                 @endif
             </div>
-            <div class="text-3xl font-extrabold text-slate-900 mt-3">₹499 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+            <div class="text-3xl font-extrabold text-slate-900 mt-3">₹149 <span class="text-xs font-normal text-slate-400">/ month</span></div>
             <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
                 <li>&#10003; Up to <strong>20 Employees</strong></li>
                 <li>&#10003; Unlimited Projects</li>
@@ -65,7 +65,7 @@
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-white">Current Plan</span>
                 @endif
             </div>
-            <div class="text-3xl font-extrabold mt-3">₹999 <span class="text-xs font-normal text-blue-200">/ month</span></div>
+            <div class="text-3xl font-extrabold mt-3">₹199 <span class="text-xs font-normal text-blue-200">/ month</span></div>
             <ul class="mt-5 space-y-2.5 text-sm text-blue-100">
                 <li>&#10003; <strong>Unlimited Employees</strong></li>
                 <li>&#10003; Unlimited Projects</li>
