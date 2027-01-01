@@ -82,15 +82,15 @@
                     @php
                         $val = $attendanceMap[$labour->id][$dt['date']] ?? '';
                         $cls = match($val) {
-                            'P' => 'bg-emerald-100 text-emerald-800 font-bold',
-                            'A' => 'bg-red-100 text-red-800 font-bold',
-                            'H' => 'bg-orange-100 text-orange-800 font-bold',
-                            default => 'bg-white text-slate-400',
+                            'P' => 'bg-emerald-500 text-white font-bold',
+                            'A' => 'bg-red-500 text-white font-bold',
+                            'H' => 'bg-amber-500 text-white font-bold',
+                            default => 'bg-slate-50 text-slate-400',
                         };
                     @endphp
-                    <td class="p-0.5 text-center border-r border-slate-200">
+                    <td class="p-1 text-center border-r border-slate-200">
                         <select onchange="saveProjCell(this, {{ $project->id }}, {{ $labour->id }}, '{{ $dt['date'] }}')"
-                                class="w-full h-8 text-center rounded cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 text-xs {{ $cls }}">
+                                class="appearance-none w-full h-8 text-center rounded-lg cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 text-xs {{ $cls }}">
                             <option value="" @selected($val === '')>-</option>
                             <option value="P" @selected($val === 'P')>P</option>
                             <option value="A" @selected($val === 'A')>A</option>
@@ -116,10 +116,10 @@
 @push('scripts')
 <script>
     const cellStyles = {
-        'P': 'bg-emerald-100 text-emerald-800 font-bold',
-        'A': 'bg-red-100 text-red-800 font-bold',
-        'H': 'bg-orange-100 text-orange-800 font-bold',
-        '': 'bg-white text-slate-400'
+        'P': 'bg-emerald-500 text-white font-bold',
+        'A': 'bg-red-500 text-white font-bold',
+        'H': 'bg-amber-500 text-white font-bold',
+        '': 'bg-slate-50 text-slate-400'
     };
 
     async function saveProjCell(el, projectId, labourId, date) {
@@ -137,7 +137,7 @@
             });
             const data = await res.json();
             if (data.success) {
-                el.className = `w-full h-8 text-center rounded cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 text-xs ${cellStyles[status] || cellStyles['']}`;
+                el.className = `appearance-none w-full h-8 text-center rounded-lg cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 text-xs ${cellStyles[status] || cellStyles['']}`;
                 const row = document.querySelector(`tr[data-row="${labourId}"]`);
                 if (row && data.totals) {
                     row.querySelector('[data-p]').textContent = data.totals.P;
