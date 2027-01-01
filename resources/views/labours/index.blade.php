@@ -79,29 +79,22 @@
                         </div>
                     </td>
                     <td class="px-5 py-3.5 font-semibold text-slate-800 whitespace-nowrap">₹{{ number_format($labour->daily_wage, 0) }}</td>
-                    <td class="px-5 py-3.5 whitespace-nowrap">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">{{ $labour->weekly_off_day }}</span>
-                    </td>
-                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            {{ $labour->joining_date->format('d M Y') }}
-                        </span>
-                    </td>
+                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ $labour->weekly_off_day }}</td>
+                    <td class="px-5 py-3.5 text-slate-500 whitespace-nowrap">{{ $labour->joining_date->format('d M Y') }}</td>
                     <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold {{ $labour->status === 'active' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20' : 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20' }}">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold {{ $labour->status === 'active' ? 'text-emerald-600' : 'text-red-500' }}">
                             <span class="w-1.5 h-1.5 rounded-full {{ $labour->status === 'active' ? 'bg-emerald-500' : 'bg-red-500' }}"></span>
                             {{ ucfirst($labour->status) }}
                         </span>
                     </td>
                     @if(auth()->user()->isAdmin())
                     <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                        <div class="inline-flex items-center gap-1.5">
-                            <a href="{{ route('labours.show', $labour) }}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 transition">View</a>
-                            <button onclick='openEditModal(@json($labour))' class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">Edit</button>
+                        <div class="inline-flex items-center gap-3 text-xs font-medium">
+                            <a href="{{ route('labours.show', $labour) }}" class="text-slate-600 hover:text-blue-600 transition">View</a>
+                            <button onclick='openEditModal(@json($labour))' class="text-blue-600 hover:text-blue-800 transition">Edit</button>
                             <form method="POST" action="{{ route('labours.destroy', $labour) }}" class="inline" onsubmit="return confirm('Delete {{ $labour->name }} and all their attendance records?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 transition">Delete</button>
+                                <button type="submit" class="text-red-500 hover:text-red-700 transition">Delete</button>
                             </form>
                         </div>
                     </td>
