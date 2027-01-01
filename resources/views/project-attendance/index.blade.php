@@ -4,6 +4,16 @@
 @section('page_title', 'Project Attendance Register')
 
 @section('content')
+<div class="rounded-3xl bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white p-6 shadow-xl mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Project Attendance Register</h2>
+        <p class="text-xs sm:text-sm text-blue-100/80 mt-1">Select a project and mark daily attendance (P / A / H) with auto-save.</p>
+    </div>
+    <a href="{{ route('project-reports.weekly') }}" class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/20 transition self-start sm:self-auto">
+        View Weekly Reports &rarr;
+    </a>
+</div>
+
 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
     <form method="GET" action="{{ route('project-attendance.index') }}" class="flex flex-wrap items-center gap-3">
         <label class="text-sm font-medium text-slate-700">Project:</label>

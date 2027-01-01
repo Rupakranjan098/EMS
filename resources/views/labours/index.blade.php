@@ -4,6 +4,18 @@
 @section('page_title', 'Employee Management')
 
 @section('content')
+<div class="rounded-3xl bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white p-6 shadow-xl mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Employee Management</h2>
+        <p class="text-xs sm:text-sm text-blue-100/80 mt-1">Manage your team, daily wages, and active status.</p>
+    </div>
+    @if(auth()->user()->isAdmin())
+    <button onclick="openAddModal()" class="px-5 py-2.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm hover:bg-blue-50 transition self-start sm:self-auto">
+        + Add Employee
+    </button>
+    @endif
+</div>
+
 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
     <!-- Header & Filters -->
     <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">

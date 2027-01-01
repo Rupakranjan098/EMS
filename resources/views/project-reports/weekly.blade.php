@@ -4,6 +4,13 @@
 @section('page_title', 'Project Weekly Attendance Reports')
 
 @section('content')
+<div class="rounded-3xl bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white p-6 shadow-xl mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 no-print">
+    <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Weekly Attendance &amp; Payment Reports</h2>
+        <p class="text-xs sm:text-sm text-blue-100/80 mt-1">Review weekly attendance, calculate wages, and export A4 Landscape PDF.</p>
+    </div>
+</div>
+
 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-6 no-print">
     <form method="GET" action="{{ route('project-reports.weekly') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
         <div>

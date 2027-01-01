@@ -4,6 +4,11 @@
 @section('page_title', 'SaaS Super Admin Panel')
 
 @section('content')
+<div class="rounded-3xl bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white p-6 shadow-xl mb-6">
+    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">SaaS Super Admin</h2>
+    <p class="text-xs sm:text-sm text-blue-100/80 mt-1">Manage registered companies, subscription plans, and expiry dates.</p>
+</div>
+
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="text-xs font-medium text-slate-500">Total Companies (Tenants)</div>
