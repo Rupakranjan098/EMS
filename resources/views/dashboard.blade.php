@@ -4,6 +4,32 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
+<!-- Hero Banner -->
+<div class="rounded-3xl bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white p-6 sm:p-8 shadow-xl mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 17 ? 'afternoon' : 'evening') }}, {{ auth()->user()->name }}</h2>
+        <p class="text-sm text-blue-100/80 mt-1.5">{{ $activeProjectsCount }} active {{ \Illuminate\Support\Str::plural('project', $activeProjectsCount) }} &bull; {{ $activeLabour }} active employees on your account.</p>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+            <a href="{{ route('labours.index') }}" class="px-4 py-2 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm hover:bg-blue-50 transition">+ Add Employee</a>
+            <a href="{{ route('project-attendance.index') }}" class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/20 transition">Mark Attendance</a>
+            <a href="{{ route('project-reports.weekly') }}" class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/20 transition">Weekly Reports</a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-4">
+            <div class="text-xs text-blue-200">Present Today</div>
+            <div class="text-2xl font-extrabold mt-1">{{ $presentToday }}</div>
+            <div class="text-[11px] text-emerald-300 mt-1">{{ $activeLabour }} active</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm p-4">
+            <div class="text-xs text-blue-200">Monthly Rate</div>
+            <div class="text-2xl font-extrabold mt-1">{{ $monthlyAttendancePercentage }}%</div>
+            <div class="text-[11px] text-blue-200 mt-1">Attendance &rarr;</div>
+        </div>
+    </div>
+</div>
+
 <!-- Top 4 Clean Stat Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm relative overflow-hidden">
