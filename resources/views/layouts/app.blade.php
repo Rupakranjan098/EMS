@@ -40,9 +40,6 @@
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#0A1633] via-[#0D1E47] to-[#09132C] text-white lg:my-3 lg:ml-3 lg:rounded-3xl shadow-xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
         <div class="pt-7 pb-5 px-5 flex flex-col items-center text-center border-b border-white/10">
-            <div class="w-20 h-20 rounded-full p-1 bg-white ring-4 ring-blue-500/30 shadow-md mb-3 overflow-hidden flex items-center justify-center">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-full h-full object-contain">
-            </div>
             <div class="text-base font-bold text-white truncate max-w-full">{{ auth()->user()->name }}</div>
             <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>

@@ -96,10 +96,6 @@
             <!-- Right Panel -->
             <div class="p-8 sm:p-12 flex flex-col justify-center">
                 <div class="w-full max-w-sm mx-auto">
-                    <div class="flex justify-center mb-5">
-                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="w-16 h-16 rounded-2xl object-contain bg-white p-1 shadow-md border border-slate-100">
-                    </div>
-
                     @yield('content')
                 </div>
             </div>
