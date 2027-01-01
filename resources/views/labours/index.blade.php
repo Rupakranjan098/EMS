@@ -122,14 +122,14 @@
 </div>
 
 @if(auth()->user()->isAdmin())
-<!-- Add/Edit Labour Modal -->
-<div id="labourModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 id="modalTitle" class="text-lg font-semibold text-slate-900">Add New Employee</h3>
-            <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+<!-- Add/Edit Employee Modal -->
+<div id="labourModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col">
+        <div class="px-6 py-4 bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white flex items-center justify-between">
+            <h3 id="modalTitle" class="text-base font-bold">Add New Employee</h3>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none">&times;</button>
         </div>
-        <form id="labourForm" method="POST" action="{{ route('labours.store') }}" class="p-6 space-y-4">
+        <form id="labourForm" method="POST" action="{{ route('labours.store') }}" class="p-6 space-y-4 overflow-y-auto">
             @csrf
             <input type="hidden" name="_method" id="formMethod" value="POST">
 
@@ -195,7 +195,7 @@
 <script>
     const modal = document.getElementById('labourModal');
     function openAddModal() {
-        document.getElementById('modalTitle').textContent = 'Add New Labour';
+        document.getElementById('modalTitle').textContent = 'Add New Employee';
         document.getElementById('labourForm').action = "{{ route('labours.store') }}";
         document.getElementById('formMethod').value = 'POST';
         document.getElementById('f_name').value = '';
