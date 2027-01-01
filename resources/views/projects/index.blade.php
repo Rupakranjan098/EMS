@@ -88,11 +88,11 @@
 </div>
 
 @if(auth()->user()->isAdmin())
-<div id="projectModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-xl">
-        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 id="pModalTitle" class="text-lg font-semibold text-slate-900">Create Project</h3>
-            <button onclick="closeProjectModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+<div id="projectModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden">
+        <div class="px-6 py-4 bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white flex items-center justify-between">
+            <h3 id="pModalTitle" class="text-base font-bold">Create Project</h3>
+            <button onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none">&times;</button>
         </div>
         <form id="projectForm" method="POST" action="{{ route('projects.store') }}" class="p-6 space-y-4">
             @csrf
