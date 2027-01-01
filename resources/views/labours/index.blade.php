@@ -16,25 +16,25 @@
     @endif
 </div>
 
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
     <!-- Header & Filters -->
-    <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="p-5 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <form method="GET" action="{{ route('labours.index') }}" class="flex flex-wrap items-center gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search employee name..."
-                   class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm w-64 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
-            <select name="status" class="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                   class="rounded-full border border-slate-300 px-4 py-2 text-sm w-64 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+            <select name="status" class="rounded-full border border-slate-300 px-4 py-2 text-sm focus:border-blue-500 outline-none">
                 <option value="">All Status</option>
                 <option value="active" @selected(request('status') === 'active')>Active</option>
                 <option value="inactive" @selected(request('status') === 'inactive')>Inactive</option>
             </select>
-            <button type="submit" class="rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 text-sm font-medium transition">Filter</button>
+            <button type="submit" class="rounded-full bg-[#0B1739] hover:bg-[#102454] text-white px-5 py-2 text-sm font-semibold transition">Filter</button>
             @if(request()->hasAny(['search', 'status']))
                 <a href="{{ route('labours.index') }}" class="text-sm text-slate-500 hover:text-slate-700">Reset</a>
             @endif
         </form>
 
         @if(auth()->user()->isAdmin())
-        <button onclick="openAddModal()" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 text-sm font-semibold transition shadow-sm">
+        <button onclick="openAddModal()" class="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 text-sm font-semibold transition shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Add Employee
         </button>
@@ -108,7 +108,7 @@
                     @endif
                 </tr>
                 @empty
-                <tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">No labour records found.</td></tr>
+                <tr><td colspan="8" class="px-4 py-12 text-center text-slate-400">No employees found. Click <strong>+ Add Employee</strong> to get started.</td></tr>
                 @endforelse
             </tbody>
         </table>
