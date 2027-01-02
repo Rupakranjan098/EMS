@@ -52,9 +52,4 @@
         Login
     </button>
 </form>
-
-<div class="mt-6 text-center text-sm text-slate-600">
-    Don't have an account?
-    <a href="{{ route('register') }}" class="font-semibold text-blue-600 hover:text-blue-700">Sign Up</a>
-</div>
 @endsection
