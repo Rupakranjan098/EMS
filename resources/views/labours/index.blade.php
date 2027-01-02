@@ -144,7 +144,7 @@
                     <input type="text" name="name" id="f_name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number (Optional)</label>
                     <input type="text" name="phone" id="f_phone" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
                 </div>
                 <div>
