@@ -130,24 +130,8 @@
             </div>
         </header>
 
-        <!-- Skeleton Loader -->
-        <div id="page-skeleton" class="p-4 sm:p-6 space-y-5 animate-pulse no-print">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="h-28 rounded-2xl bg-white border border-slate-200 p-4 space-y-3"><div class="h-4 w-24 bg-blue-100 rounded"></div><div class="h-7 w-16 bg-slate-200 rounded"></div></div>
-                <div class="h-28 rounded-2xl bg-white border border-slate-200 p-4 space-y-3"><div class="h-4 w-24 bg-blue-100 rounded"></div><div class="h-7 w-16 bg-slate-200 rounded"></div></div>
-                <div class="h-28 rounded-2xl bg-white border border-slate-200 p-4 space-y-3"><div class="h-4 w-24 bg-blue-100 rounded"></div><div class="h-7 w-16 bg-slate-200 rounded"></div></div>
-                <div class="h-28 rounded-2xl bg-white border border-slate-200 p-4 space-y-3"><div class="h-4 w-24 bg-blue-100 rounded"></div><div class="h-7 w-16 bg-slate-200 rounded"></div></div>
-            </div>
-            <div class="h-72 rounded-2xl bg-white border border-slate-200 p-5 space-y-4">
-                <div class="h-5 w-40 bg-slate-200 rounded"></div>
-                <div class="h-10 w-full bg-slate-100 rounded-xl"></div>
-                <div class="h-10 w-full bg-slate-100 rounded-xl"></div>
-                <div class="h-10 w-full bg-slate-100 rounded-xl"></div>
-            </div>
-        </div>
-
         <!-- Page Body -->
-        <main id="page-content" class="hidden flex-1 p-4 sm:p-6 overflow-x-hidden animate-fade-in">
+        <main id="page-content" class="flex-1 p-4 sm:p-6 overflow-x-hidden animate-fade-in">
             @if(session('success'))
                 <div class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center justify-between no-print">
                     <span>{{ session('success') }}</span>
@@ -202,14 +186,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        const sk = document.getElementById('page-skeleton');
-        const pc = document.getElementById('page-content');
-        if (sk && pc) {
-            setTimeout(() => {
-                sk.classList.add('hidden');
-                pc.classList.remove('hidden');
-            }, 180);
-        }
         if (window.flatpickr) {
             flatpickr('input[type="date"]', {
                 dateFormat: 'Y-m-d',
