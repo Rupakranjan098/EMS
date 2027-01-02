@@ -79,6 +79,52 @@ class LabourController extends Controller
         return redirect()->route('labours.index')->with('success', 'Labour added successfully.');
     }
 
+    public function bulkStore(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'rows' => ['required', 'array', 'min:1'],
+            'rows.*.name' => ['required', 'string', 'max:255'],
+            'rows.*.daily_wage' => ['required', 'numeric', 'min:0'],
+            'rows.*.work_type' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $tenant = $request->user()?->tenant;
+        if ($tenant) {
+            $limit = match ($tenant->plan) {
+                'free' => 5,
+                'basic' => 20,
+                default => null,
+            };
+            $currentCount = Labour::where('tenant_id', $tenant->id)->count();
+            if ($limit !== null && ($currentCount + count($validated['rows'])) > $limit) {
+                return back()->with('error', "Employee limit ({$limit}) reached for your {$tenant->plan} plan.");
+            }
+        }
+
+        DB::transaction(function () use ($validated, $tenant) {
+            foreach ($validated['rows'] as $row) {
+                $labour = Labour::create([
+                    'tenant_id' => $tenant?->id,
+                    'labour_code' => Labour::generateNextCode(),
+                    'name' => $row['name'],
+                    'daily_wage' => $row['daily_wage'],
+                    'work_type' => $row['work_type'] ?? null,
+                    'joining_date' => now()->toDateString(),
+                    'weekly_off_day' => 'Sunday',
+                    'status' => 'active',
+                ]);
+
+                WeeklyOff::create([
+                    'labour_id' => $labour->id,
+                    'off_day' => 'Sunday',
+                    'details' => 'Weekly Holiday',
+                ]);
+            }
+        });
+
+        return redirect()->route('labours.index')->with('success', count($validated['rows']) . ' employees added successfully.');
+    }
+
     public function show(Labour $labour, Request $request): View
     {
         $month = (int) $request->input('month', now()->month);

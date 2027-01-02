@@ -93,6 +93,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/project-attendance/mark-cell', [ProjectAttendanceController::class, 'markCell'])->name('project-attendance.mark-cell');
         Route::post('/project-reports/save-payment', [ProjectReportController::class, 'savePayment'])->name('project-reports.save-payment');
         Route::post('/labours', [LabourController::class, 'store'])->name('labours.store');
+        Route::post('/labours/bulk', [LabourController::class, 'bulkStore'])->name('labours.bulk-store');
         Route::put('/labours/{labour}', [LabourController::class, 'update'])->name('labours.update');
         Route::delete('/labours/{labour}', [LabourController::class, 'destroy'])->name('labours.destroy');
         Route::patch('/labours/{labour}/toggle-status', [LabourController::class, 'toggleStatus'])->name('labours.toggle-status');

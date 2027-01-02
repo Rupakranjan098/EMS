@@ -10,9 +10,14 @@
         <p class="text-xs sm:text-sm text-blue-100/80 mt-1">Manage your team, daily wages, and active status.</p>
     </div>
     @if(auth()->user()->isAdmin())
-    <button onclick="openAddModal()" class="px-5 py-2.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm hover:bg-blue-50 transition self-start sm:self-auto">
-        + Add Employee
-    </button>
+    <div class="flex flex-wrap gap-2 self-start sm:self-auto">
+        <button onclick="openBulkModal()" class="px-4 py-2.5 rounded-full bg-white/15 border border-white/25 text-white text-xs font-bold hover:bg-white/25 transition">
+            + Bulk Add
+        </button>
+        <button onclick="openAddModal()" class="px-5 py-2.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow-sm hover:bg-blue-50 transition">
+            + Add Employee
+        </button>
+    </div>
     @endif
 </div>
 
@@ -193,6 +198,31 @@
         </form>
     </div>
 </div>
+<!-- Bulk Add Employees Modal -->
+<div id="bulkModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+        <div class="px-6 py-4 bg-gradient-to-r from-[#0B1739] via-[#102454] to-[#0A193D] text-white flex items-center justify-between">
+            <h3 class="text-base font-bold">Bulk Add Employees</h3>
+            <button type="button" onclick="closeBulkModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg leading-none">&times;</button>
+        </div>
+        <form method="POST" action="{{ route('labours.bulk-store') }}" class="p-6 space-y-4 overflow-y-auto">
+            @csrf
+            <div id="bulkRows" class="space-y-2.5">
+                <div class="grid grid-cols-12 gap-2 items-center bulk-row">
+                    <input type="text" name="rows[0][name]" placeholder="Employee Name *" required class="col-span-5 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input type="number" step="0.01" name="rows[0][daily_wage]" placeholder="Wage (₹) *" value="600" required class="col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <input type="text" name="rows[0][work_type]" placeholder="Work Type" class="col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                    <button type="button" onclick="this.closest('.bulk-row').remove()" class="col-span-1 text-red-500 font-bold text-lg">&times;</button>
+                </div>
+            </div>
+            <button type="button" onclick="addBulkRow()" class="text-xs font-semibold text-blue-600 hover:underline">+ Add Another Row</button>
+            <div class="pt-3 flex justify-end gap-3 border-t border-slate-100">
+                <button type="button" onclick="closeBulkModal()" class="rounded-full border border-slate-300 px-4 py-2 text-sm">Cancel</button>
+                <button type="submit" class="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 text-sm font-semibold">Save All Employees</button>
+            </div>
+        </form>
+    </div>
+</div>
 @endif
 @endsection
 
@@ -236,6 +266,24 @@
     function closeModal() {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+    }
+
+    const bulkModal = document.getElementById('bulkModal');
+    let bulkIdx = 1;
+    function openBulkModal() { bulkModal.classList.remove('hidden'); bulkModal.classList.add('flex'); }
+    function closeBulkModal() { bulkModal.classList.add('hidden'); bulkModal.classList.remove('flex'); }
+    function addBulkRow() {
+        const wrap = document.getElementById('bulkRows');
+        const div = document.createElement('div');
+        div.className = 'grid grid-cols-12 gap-2 items-center bulk-row';
+        div.innerHTML = `
+            <input type="text" name="rows[${bulkIdx}][name]" placeholder="Employee Name *" required class="col-span-5 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <input type="number" step="0.01" name="rows[${bulkIdx}][daily_wage]" placeholder="Wage (₹) *" value="600" required class="col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <input type="text" name="rows[${bulkIdx}][work_type]" placeholder="Work Type" class="col-span-3 rounded-xl border border-slate-300 px-3 py-2 text-sm">
+            <button type="button" onclick="this.closest('.bulk-row').remove()" class="col-span-1 text-red-500 font-bold text-lg">&times;</button>
+        `;
+        wrap.appendChild(div);
+        bulkIdx++;
     }
 </script>
 @endpush
