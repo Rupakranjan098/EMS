@@ -40,11 +40,16 @@
 
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-[#0A1633] via-[#0D1E47] to-[#09132C] text-white lg:my-3 lg:ml-3 lg:rounded-3xl shadow-xl flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
-        <div class="pt-7 pb-5 px-5 flex flex-col items-center text-center border-b border-white/10">
-            <div class="text-base font-bold text-white truncate max-w-full">{{ auth()->user()->name }}</div>
-            <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                {{ auth()->user()->role?->display_name ?? 'Online' }}
+        <div class="pt-6 pb-5 px-5 flex items-center gap-3 border-b border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
+                EMS
+            </div>
+            <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">{{ auth()->user()->name }}</div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    {{ auth()->user()->role?->display_name ?? 'Online' }}
+                </div>
             </div>
         </div>
 
