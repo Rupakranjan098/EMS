@@ -63,8 +63,8 @@
                     <th class="px-2 py-2.5 text-center border-r border-slate-200 w-10 sticky left-0 z-20 bg-slate-50">#</th>
                     <th class="px-3 py-2.5 text-left border-r border-slate-300 min-w-[110px] sm:min-w-[150px] sticky left-10 z-20 bg-slate-50">Employee Name</th>
                     @foreach($dates as $dt)
-                    <th class="px-1 py-2 text-center border-r border-slate-200 min-w-[44px]">
-                        <div class="font-bold">{{ $dt['day_num'] }}</div>
+                    <th class="px-1.5 py-2 text-center border-r border-slate-200 min-w-[56px] whitespace-nowrap">
+                        <div class="font-bold">{{ \Carbon\Carbon::parse($dt['date'])->format('d M') }}</div>
                         <div class="text-[10px] font-normal text-slate-400">{{ $dt['day_short'] }}</div>
                     </th>
                     @endforeach
