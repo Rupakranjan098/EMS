@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
@@ -15,7 +16,11 @@ class AdminMiddleware
                 return response()->json(['message' => 'Unauthorized. Admin access required.'], 403);
             }
 
-            return redirect()->route('dashboard')->with('error', 'Admin access is required for this action.');
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors(['login' => 'Admin access is required.']);
         }
 
         return $next($request);
