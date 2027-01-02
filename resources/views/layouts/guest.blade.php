@@ -8,6 +8,7 @@
     <meta name="keywords" content="employee management system, attendance tracking, project attendance, weekly payment report">
     <meta name="robots" content="index, follow">
     <title>@yield('title', 'Sign In') - Employee Management System</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
