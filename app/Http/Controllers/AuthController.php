@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
@@ -37,6 +38,23 @@ class AuthController extends Controller
             if ($user->tenant && ($user->tenant->status === 'suspended' || ($user->tenant->expires_at && $user->tenant->expires_at->isPast()))) {
                 Auth::logout();
                 return back()->withErrors(['login' => 'Your company plan has expired or is suspended. Please contact Super Admin.'])->onlyInput('login');
+            }
+
+            // Enforce single active session: block login if admin is already logged in elsewhere
+            if (config('session.driver') === 'database') {
+                $activeCutoff = now()->subMinutes((int) config('session.lifetime', 5))->timestamp;
+                $hasActiveSession = DB::table('sessions')
+                    ->where('user_id', $user->id)
+                    ->where('id', '!=', $request->session()->getId())
+                    ->where('last_activity', '>=', $activeCutoff)
+                    ->exists();
+
+                if ($hasActiveSession) {
+                    Auth::logout();
+                    return back()->withErrors([
+                        'login' => 'Admin is already logged in on another device or browser. Please wait 5 minutes or log out from the other session first.',
+                    ])->onlyInput('login');
+                }
             }
 
             $request->session()->regenerate();
