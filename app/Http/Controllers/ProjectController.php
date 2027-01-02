@@ -137,19 +137,25 @@ class ProjectController extends Controller
         }
 
         $validated = $request->validate([
-            'labour_id' => ['required', 'exists:labours,id'],
+            'labour_ids' => ['required_without:labour_id', 'array'],
+            'labour_ids.*' => ['exists:labours,id'],
+            'labour_id' => ['nullable', 'exists:labours,id'],
             'assignment_date' => ['required', 'date'],
             'labour_status' => ['required', 'in:active,inactive'],
         ]);
 
-        $project->labours()->syncWithoutDetaching([
-            $validated['labour_id'] => [
+        $ids = $validated['labour_ids'] ?? ($validated['labour_id'] ? [$validated['labour_id']] : []);
+        $syncData = [];
+        foreach ($ids as $id) {
+            $syncData[$id] = [
                 'assignment_date' => $validated['assignment_date'],
                 'status' => $validated['labour_status'],
-            ],
-        ]);
+            ];
+        }
 
-        return back()->with('success', 'Labour assigned to project.');
+        $project->labours()->syncWithoutDetaching($syncData);
+
+        return back()->with('success', count($ids) . ' employee(s) assigned to project.');
     }
 
     public function removeLabour(Project $project, Labour $labour): RedirectResponse

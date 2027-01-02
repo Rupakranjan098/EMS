@@ -92,13 +92,21 @@
             @csrf
             <input type="hidden" name="mode" value="existing">
             <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Select Existing Labour *</label>
-                <select name="labour_id" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
-                    <option value="">-- Choose Labour --</option>
-                    @foreach($availableLabours as $al)
-                        <option value="{{ $al->id }}">{{ $al->name }} ({{ $al->labour_code }})</option>
-                    @endforeach
-                </select>
+                <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-medium text-slate-600">Select Employees *</label>
+                    <button type="button" onclick="document.querySelectorAll('.assign-chk').forEach(c => c.checked = !c.checked)" class="text-[11px] font-semibold text-blue-600 hover:underline">Toggle All</button>
+                </div>
+                <div class="max-h-48 overflow-y-auto rounded-xl border border-slate-200 p-2 space-y-1.5 bg-slate-50/50">
+                    @forelse($availableLabours as $al)
+                        <label class="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-white cursor-pointer text-xs">
+                            <input type="checkbox" name="labour_ids[]" value="{{ $al->id }}" class="assign-chk rounded text-blue-600 focus:ring-blue-500">
+                            <span class="font-medium text-slate-800">{{ $al->name }}</span>
+                            @if($al->work_type)<span class="text-[10px] text-slate-400">({{ $al->work_type }})</span>@endif
+                        </label>
+                    @empty
+                        <div class="text-xs text-slate-400 text-center py-3">All active employees are already assigned.</div>
+                    @endforelse
+                </div>
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1">Assignment Date *</label>

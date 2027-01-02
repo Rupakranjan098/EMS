@@ -153,8 +153,18 @@
                     <input type="text" name="phone" id="f_phone" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Work Type</label>
-                    <input type="text" name="work_type" id="f_work_type" placeholder="e.g. Mason, Helper, Electrician" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Employee Category</label>
+                    <input type="text" name="work_type" id="f_work_type" list="categoryList" placeholder="e.g. Mason, Helper, Electrician" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-blue-500 outline-none">
+                    <datalist id="categoryList">
+                        <option value="Mason">
+                        <option value="Helper">
+                        <option value="Electrician">
+                        <option value="Carpenter">
+                        <option value="Painter">
+                        <option value="Plumber">
+                        <option value="Welder">
+                        <option value="Supervisor">
+                    </datalist>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">Joining Date *</label>
