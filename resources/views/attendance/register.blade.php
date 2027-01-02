@@ -36,8 +36,8 @@
         </div>
 
         <div>
-            <label class="block text-xs font-medium text-slate-500 mb-1">Search Labour</label>
-            <input type="text" name="search" value="{{ $search }}" placeholder="Labour name..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm w-44">
+            <label class="block text-xs font-medium text-slate-500 mb-1">Search Employee</label>
+            <input type="text" name="search" value="{{ $search }}" placeholder="Employee name..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm w-44">
         </div>
 
         <div>
@@ -79,7 +79,7 @@
         <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">
             Attendance Register &mdash; {{ \Carbon\Carbon::create($year, $month)->format('F Y') }}
         </h2>
-        <span class="text-xs text-slate-500">{{ $labours->count() }} Active Labours</span>
+        <span class="text-xs text-slate-500">{{ $labours->count() }} Active Employees</span>
     </div>
 
     <div class="register-wrap">
@@ -87,7 +87,7 @@
             <thead class="sticky top-0 z-20 bg-slate-50 text-slate-700 border-b border-slate-300">
                 <tr>
                     <th class="sticky-col-sl w-12 min-w-[48px] px-2 py-2.5 text-center border-r border-slate-200 font-bold">Sl No.</th>
-                    <th class="sticky-col-name min-w-[160px] px-3 py-2.5 text-left border-r border-slate-300 font-bold">Labour Name</th>
+                    <th class="sticky-col-name min-w-[160px] px-3 py-2.5 text-left border-r border-slate-300 font-bold">Employee Name</th>
                     @foreach($dates as $dt)
                     <th class="min-w-[46px] px-1 py-2 text-center border-r border-slate-200 {{ $dt['is_sunday'] ? 'bg-amber-50 text-amber-800' : '' }}">
                         <div class="font-bold">{{ $dt['label'] }}</div>

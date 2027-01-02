@@ -138,7 +138,7 @@ class ProjectReportController extends Controller
     public function exportPdf(Request $request)
     {
         $mode = $request->input('mode', 'weekly');
-        $companyName = Setting::getValue('company_name', 'Labour Management System');
+        $companyName = Setting::getValue('company_name', 'Employee Management System');
 
         if ($mode === 'complete') {
             $project = Project::findOrFail($request->input('project_id'));
@@ -229,7 +229,7 @@ class ProjectReportController extends Controller
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->fromArray(['Sl No', 'Labour Name', 'Date', 'Day', 'Attendance'], null, 'A1');
+        $sheet->fromArray(['Sl No', 'Employee Name', 'Date', 'Day', 'Attendance'], null, 'A1');
 
         $row = 2;
         foreach ($records as $idx => $rec) {

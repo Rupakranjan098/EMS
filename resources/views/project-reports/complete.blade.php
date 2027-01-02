@@ -37,7 +37,7 @@
 
 @if($project)
 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 mb-6">
-    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center"><div class="text-xs text-slate-500">Total Labour</div><div class="text-2xl font-bold text-slate-900">{{ $totalLabour }}</div></div>
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center"><div class="text-xs text-slate-500">Total Employees</div><div class="text-2xl font-bold text-slate-900">{{ $totalLabour }}</div></div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center"><div class="text-xs text-blue-600">Working Days</div><div class="text-2xl font-bold text-blue-600">{{ $totalWorkingDays }}</div></div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center"><div class="text-xs text-emerald-600">Present</div><div class="text-2xl font-bold text-emerald-600">{{ $summary['P'] }}</div></div>
     <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center"><div class="text-xs text-red-600">Absent</div><div class="text-2xl font-bold text-red-600">{{ $summary['A'] }}</div></div>
@@ -56,7 +56,7 @@
             <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                 <tr>
                     <th class="px-4 py-3">Sl No</th>
-                    <th class="px-4 py-3">Labour Name</th>
+                    <th class="px-4 py-3">Employee Name</th>
                     <th class="px-4 py-3">Date</th>
                     <th class="px-4 py-3">Day</th>
                     <th class="px-4 py-3 text-center">Attendance</th>

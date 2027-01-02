@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('title', $labour->name . ' - Profile')
-@section('page_title', 'Labour Details')
+@section('page_title', 'Employee Details')
 
 @section('content')
 <div class="mb-4 flex items-center justify-between">
-    <a href="{{ route('labours.index') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">&larr; Back to Labour List</a>
+    <a href="{{ route('labours.index') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">&larr; Back to Employee List</a>
     <form method="GET" action="{{ route('labours.show', $labour) }}" class="flex items-center gap-2">
         <select name="month" class="rounded-xl border border-slate-300 px-3 py-1.5 text-sm">
             @for($m = 1; $m <= 12; $m++)

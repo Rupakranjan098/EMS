@@ -35,7 +35,7 @@
         <thead>
             <tr>
                 <th class="sl-col">Sl</th>
-                <th class="name-col">Labour Name</th>
+                <th class="name-col">Employee Name</th>
                 @foreach($dates as $dt)
                     <th>
                         <div>{{ $dt['label'] }}</div>

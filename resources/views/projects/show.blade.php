@@ -33,17 +33,17 @@
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Assigned Labours -->
+    <!-- Assigned Employees -->
     <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 class="text-base font-semibold text-slate-900">Assigned Labours ({{ $project->labours->count() }})</h3>
+            <h3 class="text-base font-semibold text-slate-900">Assigned Employees ({{ $project->labours->count() }})</h3>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                     <tr>
                         <th class="px-4 py-3">Sl No</th>
-                        <th class="px-4 py-3">Labour Name</th>
+                        <th class="px-4 py-3">Employee Name</th>
                         <th class="px-4 py-3">Phone</th>
                         <th class="px-4 py-3">Assigned Date</th>
                         <th class="px-4 py-3 text-center">Status</th>
@@ -79,13 +79,13 @@
         </div>
     </div>
 
-    <!-- Add Labour to Project -->
+    <!-- Add Employee to Project -->
     @if(auth()->user()->isAdmin())
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <h3 class="text-base font-semibold text-slate-900 mb-3">Add Labour to Project</h3>
+        <h3 class="text-base font-semibold text-slate-900 mb-3">Add Employee to Project</h3>
         <div class="flex gap-2 mb-4">
-            <button type="button" onclick="toggleAddMode('existing')" id="btnExisting" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white">Existing Labour</button>
-            <button type="button" onclick="toggleAddMode('new')" id="btnNew" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700">New Labour</button>
+            <button type="button" onclick="toggleAddMode('existing')" id="btnExisting" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 text-white">Existing Employee</button>
+            <button type="button" onclick="toggleAddMode('new')" id="btnNew" class="flex-1 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700">New Employee</button>
         </div>
 
         <form method="POST" action="{{ route('projects.assign-labour', $project) }}" id="existingForm" class="space-y-3">
@@ -119,14 +119,14 @@
                     <option value="inactive">Inactive</option>
                 </select>
             </div>
-            <button type="submit" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white py-2 text-sm font-semibold">Assign Labour</button>
+            <button type="submit" class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white py-2 text-sm font-semibold">Assign Employee</button>
         </form>
 
         <form method="POST" action="{{ route('projects.assign-labour', $project) }}" id="newForm" class="space-y-3 hidden">
             @csrf
             <input type="hidden" name="mode" value="new">
             <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1">Labour Name *</label>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Employee Name *</label>
                 <input type="text" name="name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
             </div>
             <div>

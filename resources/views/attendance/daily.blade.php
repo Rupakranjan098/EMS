@@ -38,7 +38,7 @@
             <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                 <tr>
                     <th class="px-4 py-3 w-14">Sl No.</th>
-                    <th class="px-4 py-3">Labour Name</th>
+                    <th class="px-4 py-3">Employee Name</th>
                     <th class="px-4 py-3">Work Type</th>
                     <th class="px-4 py-3">Weekly Off</th>
                     <th class="px-4 py-3 text-center">Attendance Status</th>

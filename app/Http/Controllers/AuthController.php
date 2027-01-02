@@ -79,7 +79,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with('success', 'Registration successful! Welcome to the Labour Management System.');
+        return redirect()->route('dashboard')->with('success', 'Registration successful! Welcome to the Employee Management System.');
     }
 
     public function showForgotPassword(): View

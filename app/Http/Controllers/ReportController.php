@@ -74,7 +74,7 @@ class ReportController extends Controller
     public function exportPdf(Request $request)
     {
         $data = $this->buildReportData($request);
-        $data['companyName'] = Setting::getValue('company_name', 'Labour Management System');
+        $data['companyName'] = Setting::getValue('company_name', 'Employee Management System');
 
         $start = Carbon::parse($data['from']);
         $end = Carbon::parse($data['to']);
@@ -117,7 +117,7 @@ class ReportController extends Controller
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Attendance Report');
 
-        $sheet->fromArray(['Sl No.', 'Labour Code', 'Labour Name', 'Date', 'Day', 'Status'], null, 'A1');
+        $sheet->fromArray(['Sl No.', 'Employee Code', 'Employee Name', 'Date', 'Day', 'Status'], null, 'A1');
 
         $rowNum = 2;
         foreach ($data['records'] as $idx => $rec) {

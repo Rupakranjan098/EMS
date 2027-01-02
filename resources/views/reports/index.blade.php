@@ -71,7 +71,7 @@
                 <tr>
                     <th class="px-4 py-3">Sl No.</th>
                     <th class="px-4 py-3">Labour Code</th>
-                    <th class="px-4 py-3">Labour Name</th>
+                    <th class="px-4 py-3">Employee Name</th>
                     <th class="px-4 py-3">Date</th>
                     <th class="px-4 py-3">Day</th>
                     <th class="px-4 py-3 text-center">Status</th>

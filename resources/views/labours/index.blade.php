@@ -43,6 +43,13 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Add Employee
         </button>
+        <form id="bulkDeleteForm" method="POST" action="{{ route('labours.bulk-destroy') }}" class="hidden" onsubmit="return confirm('Delete selected employees and all their attendance records?')">
+            @csrf @method('DELETE')
+            <div id="bulkDeleteInputs"></div>
+            <button type="submit" id="bulkDeleteBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition">
+                Delete Selected (<span id="selectedCount">0</span>)
+            </button>
+        </form>
         @endif
     </div>
 
@@ -51,6 +58,11 @@
         <table class="w-full text-sm text-left">
             <thead class="bg-slate-50/80 text-slate-500 text-[11px] font-semibold uppercase tracking-wider border-b border-slate-200 whitespace-nowrap">
                 <tr>
+                    @if(auth()->user()->isAdmin())
+                    <th class="px-4 py-3.5 w-10">
+                        <input type="checkbox" id="selectAllLabours" onchange="toggleAllLabours(this)" class="rounded text-blue-600 focus:ring-blue-500">
+                    </th>
+                    @endif
                     <th class="px-5 py-3.5 w-16">#</th>
                     <th class="px-5 py-3.5">Employee Name</th>
                     <th class="px-5 py-3.5">Project</th>
@@ -66,6 +78,11 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse($labours as $idx => $labour)
                 <tr class="hover:bg-slate-50/80 transition-colors">
+                    @if(auth()->user()->isAdmin())
+                    <td class="px-4 py-3.5">
+                        <input type="checkbox" value="{{ $labour->id }}" onchange="updateBulkDeleteBtn()" class="labour-chk rounded text-blue-600 focus:ring-blue-500">
+                    </td>
+                    @endif
                     <td class="px-5 py-3.5 text-slate-400 font-medium">{{ $labours->firstItem() + $idx }}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap">
                         @php
@@ -257,7 +274,7 @@
     }
 
     function openEditModal(labour) {
-        document.getElementById('modalTitle').textContent = 'Edit Labour: ' + labour.name;
+        document.getElementById('modalTitle').textContent = 'Edit Employee: ' + labour.name;
         document.getElementById('labourForm').action = `/labours/${labour.id}`;
         document.getElementById('formMethod').value = 'PUT';
         document.getElementById('f_name').value = labour.name;
@@ -294,6 +311,33 @@
         `;
         wrap.appendChild(div);
         bulkIdx++;
+    }
+
+    function toggleAllLabours(master) {
+        document.querySelectorAll('.labour-chk').forEach(chk => {
+            chk.checked = master.checked;
+        });
+        updateBulkDeleteBtn();
+    }
+
+    function updateBulkDeleteBtn() {
+        const checked = Array.from(document.querySelectorAll('.labour-chk:checked'));
+        const form = document.getElementById('bulkDeleteForm');
+        const inputs = document.getElementById('bulkDeleteInputs');
+        const countEl = document.getElementById('selectedCount');
+        if (!form || !inputs || !countEl) return;
+
+        inputs.innerHTML = '';
+        checked.forEach(chk => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'labour_ids[]';
+            input.value = chk.value;
+            inputs.appendChild(input);
+        });
+
+        countEl.textContent = checked.length;
+        form.classList.toggle('hidden', checked.length === 0);
     }
 </script>
 @endpush

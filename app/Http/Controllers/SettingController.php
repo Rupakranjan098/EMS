@@ -15,7 +15,7 @@ class SettingController extends Controller
     public function index(): View
     {
         $settings = [
-            'company_name' => Setting::getValue('company_name', 'Labour Management System'),
+            'company_name' => Setting::getValue('company_name', 'Employee Management System'),
             'company_logo' => Setting::getValue('company_logo', ''),
             'default_weekly_off' => Setting::getValue('default_weekly_off', 'Sunday'),
             'default_daily_wage' => Setting::getValue('default_daily_wage', '600'),

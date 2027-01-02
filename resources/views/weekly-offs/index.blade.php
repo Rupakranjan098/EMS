@@ -7,7 +7,7 @@
 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
     <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h2 class="text-base font-semibold text-slate-900">Labour Weekly Off Schedule</h2>
+            <h2 class="text-base font-semibold text-slate-900">Employee Weekly Off Schedule</h2>
             <p class="text-xs text-slate-500 mt-0.5">Assign individual weekly off days (Monday to Sunday) for each labour.</p>
         </div>
         <form method="GET" action="{{ route('weekly-offs.index') }}" class="flex flex-wrap items-center gap-2">
@@ -26,8 +26,8 @@
         <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                 <tr>
-                    <th class="px-4 py-3">Labour ID</th>
-                    <th class="px-4 py-3">Labour Name</th>
+                    <th class="px-4 py-3">Employee ID</th>
+                    <th class="px-4 py-3">Employee Name</th>
                     <th class="px-4 py-3">Weekly Off Day</th>
                     <th class="px-4 py-3">Details</th>
                     @if(auth()->user()->isAdmin())

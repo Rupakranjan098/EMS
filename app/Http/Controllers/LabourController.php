@@ -64,7 +64,7 @@ class LabourController extends Controller
             ]);
         });
 
-        return redirect()->route('labours.index')->with('success', 'Labour added successfully.');
+        return redirect()->route('labours.index')->with('success', 'Employee added successfully.');
     }
 
     public function bulkStore(Request $request): RedirectResponse
@@ -177,14 +177,26 @@ class LabourController extends Controller
             );
         });
 
-        return redirect()->route('labours.index')->with('success', 'Labour updated successfully.');
+        return redirect()->route('labours.index')->with('success', 'Employee updated successfully.');
     }
 
     public function destroy(Labour $labour): RedirectResponse
     {
         $labour->delete();
 
-        return redirect()->route('labours.index')->with('success', 'Labour deleted successfully.');
+        return redirect()->route('labours.index')->with('success', 'Employee deleted successfully.');
+    }
+
+    public function bulkDestroy(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'labour_ids' => ['required', 'array', 'min:1'],
+            'labour_ids.*' => ['integer', 'exists:labours,id'],
+        ]);
+
+        $count = Labour::whereIn('id', $validated['labour_ids'])->delete();
+
+        return redirect()->route('labours.index')->with('success', "{$count} employee(s) deleted successfully.");
     }
 
     public function toggleStatus(Labour $labour): RedirectResponse
@@ -193,6 +205,6 @@ class LabourController extends Controller
             'status' => $labour->status === 'active' ? 'inactive' : 'active',
         ]);
 
-        return back()->with('success', "Labour {$labour->name} is now {$labour->status}.");
+        return back()->with('success', "Employee {$labour->name} is now {$labour->status}.");
     }
 }
