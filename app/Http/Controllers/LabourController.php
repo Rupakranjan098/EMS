@@ -41,18 +41,6 @@ class LabourController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $tenant = $request->user()?->tenant;
-        if ($tenant) {
-            $limit = match ($tenant->plan) {
-                'free' => 5,
-                'basic' => 20,
-                default => null,
-            };
-            if ($limit !== null && Labour::where('tenant_id', $tenant->id)->count() >= $limit) {
-                return back()->with('error', "Employee limit ({$limit}) reached for your {$tenant->plan} plan. Please upgrade to add more employees.");
-            }
-        }
-
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
@@ -89,17 +77,6 @@ class LabourController extends Controller
         ]);
 
         $tenant = $request->user()?->tenant;
-        if ($tenant) {
-            $limit = match ($tenant->plan) {
-                'free' => 5,
-                'basic' => 20,
-                default => null,
-            };
-            $currentCount = Labour::where('tenant_id', $tenant->id)->count();
-            if ($limit !== null && ($currentCount + count($validated['rows'])) > $limit) {
-                return back()->with('error', "Employee limit ({$limit}) reached for your {$tenant->plan} plan.");
-            }
-        }
 
         DB::transaction(function () use ($validated, $tenant) {
             foreach ($validated['rows'] as $row) {

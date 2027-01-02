@@ -44,7 +44,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/subscription', [SubscriptionController::class, 'index'])->name('subscription.index');
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
@@ -73,13 +72,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/project-reports/complete', [ProjectReportController::class, 'complete'])->name('project-reports.complete');
     Route::get('/project-reports/export/pdf', [ProjectReportController::class, 'exportPdf'])->name('project-reports.export.pdf');
     Route::get('/project-reports/export/excel', [ProjectReportController::class, 'exportExcel'])->name('project-reports.export.excel');
-
-    Route::middleware('super_admin')->prefix('super-admin')->name('super-admin.')->group(function () {
-        Route::get('/', [SuperAdminController::class, 'index'])->name('index');
-        Route::post('/tenants', [SuperAdminController::class, 'storeTenant'])->name('tenants.store');
-        Route::put('/tenants/{tenant}', [SuperAdminController::class, 'updateTenant'])->name('tenants.update');
-        Route::patch('/tenants/{tenant}/toggle', [SuperAdminController::class, 'toggleTenant'])->name('tenants.toggle');
-    });
 
     // Admin-Only Routes
     Route::middleware('admin')->group(function () {
