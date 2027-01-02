@@ -32,13 +32,25 @@
            placeholder="Phone Number"
            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
 
-    <input id="password" name="password" type="password" required
-           placeholder="Password (min 6 characters)"
-           class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+    <div class="relative">
+        <input id="password" name="password" type="password" required
+               placeholder="Password (min 6 characters)"
+               class="w-full rounded-xl border border-slate-300 pl-4 pr-11 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+        <button type="button" onclick="const p=document.getElementById('password'); p.type=p.type==='password'?'text':'password'"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </button>
+    </div>
 
-    <input id="password_confirmation" name="password_confirmation" type="password" required
-           placeholder="Confirm Password"
-           class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+    <div class="relative">
+        <input id="password_confirmation" name="password_confirmation" type="password" required
+               placeholder="Confirm Password"
+               class="w-full rounded-xl border border-slate-300 pl-4 pr-11 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none">
+        <button type="button" onclick="const p=document.getElementById('password_confirmation'); p.type=p.type==='password'?'text':'password'"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </button>
+    </div>
 
     <button type="submit"
             class="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 text-sm transition shadow-md shadow-blue-600/20">
